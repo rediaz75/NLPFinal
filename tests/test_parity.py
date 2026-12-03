@@ -48,17 +48,35 @@ def _close(a, b):
     return a == b
 
 
+EXPECTED = ROOT / "tests" / "fixtures" / "parity_expected.json"
+
+
+def test_cpython_matches_expected_outputs(vocab):
+    """Fast half of the parity check: CPython output equals the committed expected JSON."""
+    expected = json.loads(EXPECTED.read_text())
+    build = {d["id"]: nlp_core.analyze(d["text"], vocab) for d in json.loads(FIX.read_text())}
+    assert build.keys() == expected.keys()
+    for k in build:
+        assert _close(build[k], expected[k]), f"{k}: re-run tests/parity/make_expected.py if this change is intended"
+
+
+def test_site_vocab_matches_pipeline_vocab(vocab):
+    assert json.loads((SITE / "data" / "skill_vocab.json").read_text())["skills"] == vocab
+
+
 @pytest.mark.slow
-def test_cpython_and_pyodide_outputs_match():
+def test_pyodide_matches_expected_outputs():
+    """Slow half: the browser runtime (Pyodide 314.0.8 under Node) gives the same JSON."""
     if not shutil.which("node") or not (RUNNER.parent / "node_modules" / "pyodide").exists():
+        if os.environ.get("CI"):
+            pytest.fail("parity needs node and `npm install` in tests/parity")
         pytest.skip("needs node and `npm install` in tests/parity")
     env = {**os.environ, "NODE_USE_ENV_PROXY": "1"}
     proc = subprocess.run(["node", str(RUNNER), str(SITE), str(FIX)], capture_output=True, text=True,
                           timeout=600, env=env)
     assert proc.returncode == 0, proc.stderr[-2000:]
     browser = json.loads(proc.stdout)
-    vocab = json.loads((SITE / "data" / "skill_vocab.json").read_text())["skills"]
-    build = {d["id"]: nlp_core.analyze(d["text"], vocab) for d in json.loads(FIX.read_text())}
-    assert browser.keys() == build.keys()
-    for k in build:
-        assert _close(build[k], browser[k]), k
+    expected = json.loads(EXPECTED.read_text())
+    assert browser.keys() == expected.keys()
+    for k in expected:
+        assert _close(expected[k], browser[k]), k

@@ -54,17 +54,21 @@ def test_side_by_side_skill_views(page: Page, site_url):
     expect(page.locator('[data-file="skills"] .badge')).to_have_text("spaCy + NLTK")
 
 
-@pytest.mark.parametrize("tab,field", [("companies", "company"), ("locations", "location"), ("titles", "title")])
-def test_filters(page: Page, site_url, tab, field):
+@pytest.mark.parametrize(
+    "tab,field,label",
+    [("companies", "company", "Filter companies"), ("locations", "location", "Filter locations"),
+     ("titles", "title", "Filter job titles")],
+)
+def test_filters(page: Page, site_url, tab, field, label):
     page.goto(f"{site_url}/#{tab}")
     rows = page.locator(f"#{field}-table tbody tr")
     expect(rows.first).to_be_visible()
     first = rows.first.locator("td").first.inner_text()
     before = rows.count()
-    page.get_by_label(re.compile(f"Filter {field}", re.I)).fill(first)
+    page.get_by_label(label).fill(first)
     expect(rows.first.locator("td").first).to_have_text(first)
     assert rows.count() <= before
-    page.get_by_label(re.compile(f"Filter {field}", re.I)).fill("zzzz-no-such-thing")
+    page.get_by_label(label).fill("zzzz-no-such-thing")
     expect(rows.first).to_have_text("No matches.")
 
 

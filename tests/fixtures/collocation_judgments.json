@@ -1,0 +1,23 @@
+{
+  "_criterion": "true = a skill or job-content phrase (task, tool, domain, occupation); false = education requirement, benefits, place, legal/EEO boilerplate or generic filler. Agent-judged (orchestrator), needs human spot-check.",
+  "customer service": true,
+  "school diploma": false,
+  "high school": false,
+  "united states": false,
+  "medical dental": false,
+  "dental vision": false,
+  "paid time": false,
+  "best practices": false,
+  "patient care": true,
+  "supply chain": true,
+  "registered nurse": true,
+  "microsoft office": true,
+  "bachelor degree": false,
+  "salary range": false,
+  "benefits package": false,
+  "life insurance": false,
+  "track record": false,
+  "human resources": true,
+  "project management": true,
+  "problem solving": true
+}

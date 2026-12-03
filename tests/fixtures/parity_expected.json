@@ -1,0 +1,2130 @@
+{
+ "p01": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "data analyst"
+   },
+   {
+    "count": 1,
+    "phrase": "power bi"
+   },
+   {
+    "count": 1,
+    "phrase": "sql python"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "power bi"
+   },
+   {
+    "count": 1,
+    "skill": "python"
+   },
+   {
+    "count": 1,
+    "skill": "sql"
+   },
+   {
+    "count": 1,
+    "skill": "tableau"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "analyst"
+   },
+   {
+    "count": 1,
+    "term": "bi"
+   },
+   {
+    "count": 1,
+    "term": "data"
+   },
+   {
+    "count": 1,
+    "term": "power"
+   },
+   {
+    "count": 1,
+    "term": "python"
+   },
+   {
+    "count": 1,
+    "term": "sql"
+   },
+   {
+    "count": 1,
+    "term": "tableau"
+   }
+  ],
+  "trigrams": [],
+  "unique_words": 14,
+  "word_count": 14
+ },
+ "p02": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": ".net daily"
+   },
+   {
+    "count": 1,
+    "phrase": "c++ c#"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": ".net"
+   },
+   {
+    "count": 1,
+    "skill": "c#"
+   },
+   {
+    "count": 1,
+    "skill": "c++"
+   },
+   {
+    "count": 1,
+    "skill": "node.js"
+   },
+   {
+    "count": 1,
+    "skill": "react"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": ".net"
+   },
+   {
+    "count": 1,
+    "term": "c#"
+   },
+   {
+    "count": 1,
+    "term": "c++"
+   },
+   {
+    "count": 1,
+    "term": "daily"
+   },
+   {
+    "count": 1,
+    "term": "node.js"
+   },
+   {
+    "count": 1,
+    "term": "react"
+   }
+  ],
+  "trigrams": [],
+  "unique_words": 9,
+  "word_count": 9
+ },
+ "p03": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "customer service"
+   },
+   {
+    "count": 1,
+    "phrase": "microsoft excel"
+   },
+   {
+    "count": 1,
+    "phrase": "microsoft word"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "customer service"
+   },
+   {
+    "count": 1,
+    "skill": "microsoft excel"
+   },
+   {
+    "count": 1,
+    "skill": "microsoft word"
+   },
+   {
+    "count": 1,
+    "skill": "communication"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 2,
+    "term": "microsoft"
+   },
+   {
+    "count": 1,
+    "term": "communication"
+   },
+   {
+    "count": 1,
+    "term": "customer"
+   },
+   {
+    "count": 1,
+    "term": "excel"
+   },
+   {
+    "count": 1,
+    "term": "service"
+   },
+   {
+    "count": 1,
+    "term": "word"
+   }
+  ],
+  "trigrams": [],
+  "unique_words": 10,
+  "word_count": 11
+ },
+ "p04": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "email knowledge"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "R"
+   },
+   {
+    "count": 1,
+    "skill": "sas"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "email"
+   },
+   {
+    "count": 1,
+    "term": "knowledge"
+   },
+   {
+    "count": 1,
+    "term": "sas"
+   }
+  ],
+  "trigrams": [],
+  "unique_words": 10,
+  "word_count": 10
+ },
+ "p05": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "acls certification"
+   },
+   {
+    "count": 1,
+    "phrase": "care bls"
+   },
+   {
+    "count": 1,
+    "phrase": "certification epic"
+   },
+   {
+    "count": 1,
+    "phrase": "ehr medication"
+   },
+   {
+    "count": 1,
+    "phrase": "epic ehr"
+   },
+   {
+    "count": 1,
+    "phrase": "medication administration"
+   },
+   {
+    "count": 1,
+    "phrase": "nurse patient"
+   },
+   {
+    "count": 1,
+    "phrase": "patient care"
+   },
+   {
+    "count": 1,
+    "phrase": "registered nurse"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "medication administration"
+   },
+   {
+    "count": 1,
+    "skill": "patient care"
+   },
+   {
+    "count": 1,
+    "skill": "acls"
+   },
+   {
+    "count": 1,
+    "skill": "bls"
+   },
+   {
+    "count": 1,
+    "skill": "epic"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "acls"
+   },
+   {
+    "count": 1,
+    "term": "administration"
+   },
+   {
+    "count": 1,
+    "term": "bls"
+   },
+   {
+    "count": 1,
+    "term": "care"
+   },
+   {
+    "count": 1,
+    "term": "certification"
+   },
+   {
+    "count": 1,
+    "term": "ehr"
+   },
+   {
+    "count": 1,
+    "term": "epic"
+   },
+   {
+    "count": 1,
+    "term": "medication"
+   },
+   {
+    "count": 1,
+    "term": "nurse"
+   },
+   {
+    "count": 1,
+    "term": "patient"
+   },
+   {
+    "count": 1,
+    "term": "registered"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "acls certification epic"
+   },
+   {
+    "count": 1,
+    "phrase": "certification epic ehr"
+   },
+   {
+    "count": 1,
+    "phrase": "ehr medication administration"
+   },
+   {
+    "count": 1,
+    "phrase": "epic ehr medication"
+   },
+   {
+    "count": 1,
+    "phrase": "nurse patient care"
+   },
+   {
+    "count": 1,
+    "phrase": "patient care bls"
+   },
+   {
+    "count": 1,
+    "phrase": "registered nurse patient"
+   }
+  ],
+  "unique_words": 12,
+  "word_count": 12
+ },
+ "p06": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "aws docker"
+   },
+   {
+    "count": 1,
+    "phrase": "boot aws"
+   },
+   {
+    "count": 1,
+    "phrase": "cd pipelines"
+   },
+   {
+    "count": 1,
+    "phrase": "ci cd"
+   },
+   {
+    "count": 1,
+    "phrase": "docker kubernetes"
+   },
+   {
+    "count": 1,
+    "phrase": "engineer iii"
+   },
+   {
+    "count": 1,
+    "phrase": "java spring"
+   },
+   {
+    "count": 1,
+    "phrase": "kubernetes ci"
+   },
+   {
+    "count": 1,
+    "phrase": "software engineer"
+   },
+   {
+    "count": 1,
+    "phrase": "spring boot"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "aws"
+   },
+   {
+    "count": 1,
+    "skill": "ci/cd"
+   },
+   {
+    "count": 1,
+    "skill": "docker"
+   },
+   {
+    "count": 1,
+    "skill": "java"
+   },
+   {
+    "count": 1,
+    "skill": "kubernetes"
+   },
+   {
+    "count": 1,
+    "skill": "terraform"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "aws"
+   },
+   {
+    "count": 1,
+    "term": "boot"
+   },
+   {
+    "count": 1,
+    "term": "cd"
+   },
+   {
+    "count": 1,
+    "term": "ci"
+   },
+   {
+    "count": 1,
+    "term": "docker"
+   },
+   {
+    "count": 1,
+    "term": "engineer"
+   },
+   {
+    "count": 1,
+    "term": "iii"
+   },
+   {
+    "count": 1,
+    "term": "java"
+   },
+   {
+    "count": 1,
+    "term": "kubernetes"
+   },
+   {
+    "count": 1,
+    "term": "pipelines"
+   },
+   {
+    "count": 1,
+    "term": "software"
+   },
+   {
+    "count": 1,
+    "term": "spring"
+   },
+   {
+    "count": 1,
+    "term": "terraform"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "aws docker kubernetes"
+   },
+   {
+    "count": 1,
+    "phrase": "boot aws docker"
+   },
+   {
+    "count": 1,
+    "phrase": "ci cd pipelines"
+   },
+   {
+    "count": 1,
+    "phrase": "docker kubernetes ci"
+   },
+   {
+    "count": 1,
+    "phrase": "java spring boot"
+   },
+   {
+    "count": 1,
+    "phrase": "kubernetes ci cd"
+   },
+   {
+    "count": 1,
+    "phrase": "software engineer iii"
+   },
+   {
+    "count": 1,
+    "phrase": "spring boot aws"
+   }
+  ],
+  "unique_words": 14,
+  "word_count": 14
+ },
+ "p07": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "adobe creative"
+   },
+   {
+    "count": 1,
+    "phrase": "cloud indesign"
+   },
+   {
+    "count": 1,
+    "phrase": "creative cloud"
+   },
+   {
+    "count": 1,
+    "phrase": "illustrator photoshop"
+   },
+   {
+    "count": 1,
+    "phrase": "indesign illustrator"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "adobe creative cloud"
+   },
+   {
+    "count": 1,
+    "skill": "illustrator"
+   },
+   {
+    "count": 1,
+    "skill": "indesign"
+   },
+   {
+    "count": 1,
+    "skill": "photoshop"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "adobe"
+   },
+   {
+    "count": 1,
+    "term": "cloud"
+   },
+   {
+    "count": 1,
+    "term": "creative"
+   },
+   {
+    "count": 1,
+    "term": "illustrator"
+   },
+   {
+    "count": 1,
+    "term": "inclusion"
+   },
+   {
+    "count": 1,
+    "term": "indesign"
+   },
+   {
+    "count": 1,
+    "term": "photoshop"
+   },
+   {
+    "count": 1,
+    "term": "proficient"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "adobe creative cloud"
+   },
+   {
+    "count": 1,
+    "phrase": "cloud indesign illustrator"
+   },
+   {
+    "count": 1,
+    "phrase": "creative cloud indesign"
+   },
+   {
+    "count": 1,
+    "phrase": "indesign illustrator photoshop"
+   }
+  ],
+  "unique_words": 14,
+  "word_count": 15
+ },
+ "p08": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "certification inventory"
+   },
+   {
+    "count": 1,
+    "phrase": "driver license"
+   },
+   {
+    "count": 1,
+    "phrase": "forklift certification"
+   },
+   {
+    "count": 1,
+    "phrase": "inventory management"
+   },
+   {
+    "count": 1,
+    "phrase": "management osha"
+   },
+   {
+    "count": 1,
+    "phrase": "osha safety"
+   },
+   {
+    "count": 1,
+    "phrase": "safety valid"
+   },
+   {
+    "count": 1,
+    "phrase": "valid driver"
+   },
+   {
+    "count": 1,
+    "phrase": "warehouse associate"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "driver's license"
+   },
+   {
+    "count": 1,
+    "skill": "inventory management"
+   },
+   {
+    "count": 1,
+    "skill": "forklift"
+   },
+   {
+    "count": 1,
+    "skill": "osha"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "associate"
+   },
+   {
+    "count": 1,
+    "term": "certification"
+   },
+   {
+    "count": 1,
+    "term": "driver"
+   },
+   {
+    "count": 1,
+    "term": "forklift"
+   },
+   {
+    "count": 1,
+    "term": "inventory"
+   },
+   {
+    "count": 1,
+    "term": "license"
+   },
+   {
+    "count": 1,
+    "term": "management"
+   },
+   {
+    "count": 1,
+    "term": "osha"
+   },
+   {
+    "count": 1,
+    "term": "safety"
+   },
+   {
+    "count": 1,
+    "term": "valid"
+   },
+   {
+    "count": 1,
+    "term": "warehouse"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "certification inventory management"
+   },
+   {
+    "count": 1,
+    "phrase": "forklift certification inventory"
+   },
+   {
+    "count": 1,
+    "phrase": "inventory management osha"
+   },
+   {
+    "count": 1,
+    "phrase": "management osha safety"
+   },
+   {
+    "count": 1,
+    "phrase": "osha safety valid"
+   },
+   {
+    "count": 1,
+    "phrase": "safety valid driver"
+   },
+   {
+    "count": 1,
+    "phrase": "valid driver license"
+   }
+  ],
+  "unique_words": 11,
+  "word_count": 11
+ },
+ "p09": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "computer vision"
+   },
+   {
+    "count": 1,
+    "phrase": "deep learning"
+   },
+   {
+    "count": 1,
+    "phrase": "learning engineer"
+   },
+   {
+    "count": 1,
+    "phrase": "learning pytorch"
+   },
+   {
+    "count": 1,
+    "phrase": "machine learning"
+   },
+   {
+    "count": 1,
+    "phrase": "pytorch tensorflow"
+   },
+   {
+    "count": 1,
+    "phrase": "tensorflow nlp"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "computer vision"
+   },
+   {
+    "count": 1,
+    "skill": "deep learning"
+   },
+   {
+    "count": 1,
+    "skill": "machine learning"
+   },
+   {
+    "count": 1,
+    "skill": "pytorch"
+   },
+   {
+    "count": 1,
+    "skill": "tensorflow"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 2,
+    "term": "learning"
+   },
+   {
+    "count": 1,
+    "term": "computer"
+   },
+   {
+    "count": 1,
+    "term": "deep"
+   },
+   {
+    "count": 1,
+    "term": "engineer"
+   },
+   {
+    "count": 1,
+    "term": "machine"
+   },
+   {
+    "count": 1,
+    "term": "nlp"
+   },
+   {
+    "count": 1,
+    "term": "pytorch"
+   },
+   {
+    "count": 1,
+    "term": "tensorflow"
+   },
+   {
+    "count": 1,
+    "term": "vision"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "deep learning pytorch"
+   },
+   {
+    "count": 1,
+    "phrase": "learning pytorch tensorflow"
+   },
+   {
+    "count": 1,
+    "phrase": "machine learning engineer"
+   },
+   {
+    "count": 1,
+    "phrase": "pytorch tensorflow nlp"
+   }
+  ],
+  "unique_words": 12,
+  "word_count": 13
+ },
+ "p10": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "accounts payable"
+   },
+   {
+    "count": 1,
+    "phrase": "accounts receivable"
+   },
+   {
+    "count": 1,
+    "phrase": "entries accounts"
+   },
+   {
+    "count": 1,
+    "phrase": "gaap general"
+   },
+   {
+    "count": 1,
+    "phrase": "general ledger"
+   },
+   {
+    "count": 1,
+    "phrase": "journal entries"
+   },
+   {
+    "count": 1,
+    "phrase": "ledger journal"
+   },
+   {
+    "count": 1,
+    "phrase": "receivable quickbooks"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "accounts payable"
+   },
+   {
+    "count": 1,
+    "skill": "accounts receivable"
+   },
+   {
+    "count": 1,
+    "skill": "general ledger"
+   },
+   {
+    "count": 1,
+    "skill": "journal entries"
+   },
+   {
+    "count": 1,
+    "skill": "gaap"
+   },
+   {
+    "count": 1,
+    "skill": "quickbooks"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 2,
+    "term": "accounts"
+   },
+   {
+    "count": 1,
+    "term": "accountant"
+   },
+   {
+    "count": 1,
+    "term": "entries"
+   },
+   {
+    "count": 1,
+    "term": "gaap"
+   },
+   {
+    "count": 1,
+    "term": "general"
+   },
+   {
+    "count": 1,
+    "term": "journal"
+   },
+   {
+    "count": 1,
+    "term": "ledger"
+   },
+   {
+    "count": 1,
+    "term": "payable"
+   },
+   {
+    "count": 1,
+    "term": "quickbooks"
+   },
+   {
+    "count": 1,
+    "term": "receivable"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "accounts receivable quickbooks"
+   },
+   {
+    "count": 1,
+    "phrase": "entries accounts payable"
+   },
+   {
+    "count": 1,
+    "phrase": "gaap general ledger"
+   },
+   {
+    "count": 1,
+    "phrase": "general ledger journal"
+   },
+   {
+    "count": 1,
+    "phrase": "journal entries accounts"
+   },
+   {
+    "count": 1,
+    "phrase": "ledger journal entries"
+   }
+  ],
+  "unique_words": 11,
+  "word_count": 12
+ },
+ "p11": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "account management"
+   },
+   {
+    "count": 1,
+    "phrase": "calling salesforce"
+   },
+   {
+    "count": 1,
+    "phrase": "cold calling"
+   },
+   {
+    "count": 1,
+    "phrase": "crm negotiation"
+   },
+   {
+    "count": 1,
+    "phrase": "generation cold"
+   },
+   {
+    "count": 1,
+    "phrase": "lead generation"
+   },
+   {
+    "count": 1,
+    "phrase": "sales representative"
+   },
+   {
+    "count": 1,
+    "phrase": "salesforce crm"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "account management"
+   },
+   {
+    "count": 1,
+    "skill": "cold calling"
+   },
+   {
+    "count": 1,
+    "skill": "lead generation"
+   },
+   {
+    "count": 1,
+    "skill": "crm"
+   },
+   {
+    "count": 1,
+    "skill": "negotiation"
+   },
+   {
+    "count": 1,
+    "skill": "sales"
+   },
+   {
+    "count": 1,
+    "skill": "salesforce"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "account"
+   },
+   {
+    "count": 1,
+    "term": "calling"
+   },
+   {
+    "count": 1,
+    "term": "cold"
+   },
+   {
+    "count": 1,
+    "term": "crm"
+   },
+   {
+    "count": 1,
+    "term": "generation"
+   },
+   {
+    "count": 1,
+    "term": "lead"
+   },
+   {
+    "count": 1,
+    "term": "management"
+   },
+   {
+    "count": 1,
+    "term": "negotiation"
+   },
+   {
+    "count": 1,
+    "term": "representative"
+   },
+   {
+    "count": 1,
+    "term": "sales"
+   },
+   {
+    "count": 1,
+    "term": "salesforce"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "calling salesforce crm"
+   },
+   {
+    "count": 1,
+    "phrase": "cold calling salesforce"
+   },
+   {
+    "count": 1,
+    "phrase": "generation cold calling"
+   },
+   {
+    "count": 1,
+    "phrase": "lead generation cold"
+   },
+   {
+    "count": 1,
+    "phrase": "salesforce crm negotiation"
+   }
+  ],
+  "unique_words": 12,
+  "word_count": 12
+ },
+ "p12": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "agile scrum"
+   },
+   {
+    "count": 1,
+    "phrase": "project manager"
+   },
+   {
+    "count": 1,
+    "phrase": "scrum jira"
+   },
+   {
+    "count": 1,
+    "phrase": "stakeholder management"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "stakeholder management"
+   },
+   {
+    "count": 1,
+    "skill": "agile"
+   },
+   {
+    "count": 1,
+    "skill": "confluence"
+   },
+   {
+    "count": 1,
+    "skill": "jira"
+   },
+   {
+    "count": 1,
+    "skill": "scrum"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "agile"
+   },
+   {
+    "count": 1,
+    "term": "confluence"
+   },
+   {
+    "count": 1,
+    "term": "jira"
+   },
+   {
+    "count": 1,
+    "term": "management"
+   },
+   {
+    "count": 1,
+    "term": "manager"
+   },
+   {
+    "count": 1,
+    "term": "pmp"
+   },
+   {
+    "count": 1,
+    "term": "project"
+   },
+   {
+    "count": 1,
+    "term": "scrum"
+   },
+   {
+    "count": 1,
+    "term": "stakeholder"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "agile scrum jira"
+   }
+  ],
+  "unique_words": 13,
+  "word_count": 13
+ },
+ "p13": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "at&t labs"
+   },
+   {
+    "count": 1,
+    "phrase": "detail problem"
+   },
+   {
+    "count": 1,
+    "phrase": "problem solving"
+   },
+   {
+    "count": 1,
+    "phrase": "r&d chemist"
+   },
+   {
+    "count": 1,
+    "phrase": "time management"
+   },
+   {
+    "count": 1,
+    "phrase": "value attention"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "attention to detail"
+   },
+   {
+    "count": 1,
+    "skill": "problem solving"
+   },
+   {
+    "count": 1,
+    "skill": "time management"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "at&t"
+   },
+   {
+    "count": 1,
+    "term": "attention"
+   },
+   {
+    "count": 1,
+    "term": "chemist"
+   },
+   {
+    "count": 1,
+    "term": "detail"
+   },
+   {
+    "count": 1,
+    "term": "labs"
+   },
+   {
+    "count": 1,
+    "term": "management"
+   },
+   {
+    "count": 1,
+    "term": "problem"
+   },
+   {
+    "count": 1,
+    "term": "r&d"
+   },
+   {
+    "count": 1,
+    "term": "solving"
+   },
+   {
+    "count": 1,
+    "term": "time"
+   },
+   {
+    "count": 1,
+    "term": "value"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "detail problem solving"
+   }
+  ],
+  "unique_words": 15,
+  "word_count": 15
+ },
+ "p14": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "bash git"
+   },
+   {
+    "count": 1,
+    "phrase": "embedded systems"
+   },
+   {
+    "count": 1,
+    "phrase": "linux bash"
+   },
+   {
+    "count": 1,
+    "phrase": "python scripting"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 2,
+    "skill": "C"
+   },
+   {
+    "count": 1,
+    "skill": "bash"
+   },
+   {
+    "count": 1,
+    "skill": "c++"
+   },
+   {
+    "count": 1,
+    "skill": "git"
+   },
+   {
+    "count": 1,
+    "skill": "linux"
+   },
+   {
+    "count": 1,
+    "skill": "python"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "bash"
+   },
+   {
+    "count": 1,
+    "term": "c++"
+   },
+   {
+    "count": 1,
+    "term": "embedded"
+   },
+   {
+    "count": 1,
+    "term": "git"
+   },
+   {
+    "count": 1,
+    "term": "linux"
+   },
+   {
+    "count": 1,
+    "term": "programmer"
+   },
+   {
+    "count": 1,
+    "term": "python"
+   },
+   {
+    "count": 1,
+    "term": "scripting"
+   },
+   {
+    "count": 1,
+    "term": "systems"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "linux bash git"
+   }
+  ],
+  "unique_words": 12,
+  "word_count": 13
+ },
+ "p15": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "bilingual spanish"
+   },
+   {
+    "count": 1,
+    "phrase": "classroom management"
+   },
+   {
+    "count": 1,
+    "phrase": "curriculum development"
+   },
+   {
+    "count": 1,
+    "phrase": "development classroom"
+   },
+   {
+    "count": 1,
+    "phrase": "management bilingual"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "curriculum development"
+   },
+   {
+    "count": 1,
+    "skill": "bilingual"
+   },
+   {
+    "count": 1,
+    "skill": "spanish"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "bilingual"
+   },
+   {
+    "count": 1,
+    "term": "classroom"
+   },
+   {
+    "count": 1,
+    "term": "curriculum"
+   },
+   {
+    "count": 1,
+    "term": "development"
+   },
+   {
+    "count": 1,
+    "term": "management"
+   },
+   {
+    "count": 1,
+    "term": "spanish"
+   },
+   {
+    "count": 1,
+    "term": "teacher"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "classroom management bilingual"
+   },
+   {
+    "count": 1,
+    "phrase": "curriculum development classroom"
+   },
+   {
+    "count": 1,
+    "phrase": "development classroom management"
+   },
+   {
+    "count": 1,
+    "phrase": "management bilingual spanish"
+   }
+  ],
+  "unique_words": 9,
+  "word_count": 9
+ },
+ "p16": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "active directory"
+   },
+   {
+    "count": 1,
+    "phrase": "cybersecurity analyst"
+   },
+   {
+    "count": 1,
+    "phrase": "incident response"
+   },
+   {
+    "count": 1,
+    "phrase": "network security"
+   },
+   {
+    "count": 1,
+    "phrase": "response active"
+   },
+   {
+    "count": 1,
+    "phrase": "security siem"
+   },
+   {
+    "count": 1,
+    "phrase": "siem splunk"
+   },
+   {
+    "count": 1,
+    "phrase": "splunk incident"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "active directory"
+   },
+   {
+    "count": 1,
+    "skill": "network security"
+   },
+   {
+    "count": 1,
+    "skill": "cybersecurity"
+   },
+   {
+    "count": 1,
+    "skill": "splunk"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "active"
+   },
+   {
+    "count": 1,
+    "term": "analyst"
+   },
+   {
+    "count": 1,
+    "term": "cybersecurity"
+   },
+   {
+    "count": 1,
+    "term": "directory"
+   },
+   {
+    "count": 1,
+    "term": "incident"
+   },
+   {
+    "count": 1,
+    "term": "network"
+   },
+   {
+    "count": 1,
+    "term": "response"
+   },
+   {
+    "count": 1,
+    "term": "security"
+   },
+   {
+    "count": 1,
+    "term": "siem"
+   },
+   {
+    "count": 1,
+    "term": "splunk"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "incident response active"
+   },
+   {
+    "count": 1,
+    "phrase": "network security siem"
+   },
+   {
+    "count": 1,
+    "phrase": "response active directory"
+   },
+   {
+    "count": 1,
+    "phrase": "security siem splunk"
+   },
+   {
+    "count": 1,
+    "phrase": "siem splunk incident"
+   },
+   {
+    "count": 1,
+    "phrase": "splunk incident response"
+   }
+  ],
+  "unique_words": 10,
+  "word_count": 10
+ },
+ "p17": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "analytics hubspot"
+   },
+   {
+    "count": 1,
+    "phrase": "content creation"
+   },
+   {
+    "count": 1,
+    "phrase": "coordinator social"
+   },
+   {
+    "count": 1,
+    "phrase": "creation copywriting"
+   },
+   {
+    "count": 1,
+    "phrase": "google analytics"
+   },
+   {
+    "count": 1,
+    "phrase": "hubspot content"
+   },
+   {
+    "count": 1,
+    "phrase": "marketing coordinator"
+   },
+   {
+    "count": 1,
+    "phrase": "media seo"
+   },
+   {
+    "count": 1,
+    "phrase": "seo google"
+   },
+   {
+    "count": 1,
+    "phrase": "social media"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "content creation"
+   },
+   {
+    "count": 1,
+    "skill": "google analytics"
+   },
+   {
+    "count": 1,
+    "skill": "social media"
+   },
+   {
+    "count": 1,
+    "skill": "copywriting"
+   },
+   {
+    "count": 1,
+    "skill": "hubspot"
+   },
+   {
+    "count": 1,
+    "skill": "marketing"
+   },
+   {
+    "count": 1,
+    "skill": "seo"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "analytics"
+   },
+   {
+    "count": 1,
+    "term": "content"
+   },
+   {
+    "count": 1,
+    "term": "coordinator"
+   },
+   {
+    "count": 1,
+    "term": "copywriting"
+   },
+   {
+    "count": 1,
+    "term": "creation"
+   },
+   {
+    "count": 1,
+    "term": "google"
+   },
+   {
+    "count": 1,
+    "term": "hubspot"
+   },
+   {
+    "count": 1,
+    "term": "marketing"
+   },
+   {
+    "count": 1,
+    "term": "media"
+   },
+   {
+    "count": 1,
+    "term": "seo"
+   },
+   {
+    "count": 1,
+    "term": "social"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "analytics hubspot content"
+   },
+   {
+    "count": 1,
+    "phrase": "content creation copywriting"
+   },
+   {
+    "count": 1,
+    "phrase": "coordinator social media"
+   },
+   {
+    "count": 1,
+    "phrase": "google analytics hubspot"
+   },
+   {
+    "count": 1,
+    "phrase": "hubspot content creation"
+   },
+   {
+    "count": 1,
+    "phrase": "marketing coordinator social"
+   },
+   {
+    "count": 1,
+    "phrase": "media seo google"
+   },
+   {
+    "count": 1,
+    "phrase": "seo google analytics"
+   },
+   {
+    "count": 1,
+    "phrase": "social media seo"
+   }
+  ],
+  "unique_words": 11,
+  "word_count": 11
+ },
+ "p18": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "blueprint reading"
+   },
+   {
+    "count": 1,
+    "phrase": "electrical blueprint"
+   },
+   {
+    "count": 1,
+    "phrase": "hvac technician"
+   },
+   {
+    "count": 1,
+    "phrase": "maintenance electrical"
+   },
+   {
+    "count": 1,
+    "phrase": "preventive maintenance"
+   },
+   {
+    "count": 1,
+    "phrase": "troubleshooting preventive"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "blueprint reading"
+   },
+   {
+    "count": 1,
+    "skill": "preventive maintenance"
+   },
+   {
+    "count": 1,
+    "skill": "cdl"
+   },
+   {
+    "count": 1,
+    "skill": "electrical"
+   },
+   {
+    "count": 1,
+    "skill": "hvac"
+   },
+   {
+    "count": 1,
+    "skill": "troubleshooting"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 1,
+    "term": "blueprint"
+   },
+   {
+    "count": 1,
+    "term": "cdl"
+   },
+   {
+    "count": 1,
+    "term": "electrical"
+   },
+   {
+    "count": 1,
+    "term": "hvac"
+   },
+   {
+    "count": 1,
+    "term": "maintenance"
+   },
+   {
+    "count": 1,
+    "term": "preventive"
+   },
+   {
+    "count": 1,
+    "term": "reading"
+   },
+   {
+    "count": 1,
+    "term": "technician"
+   },
+   {
+    "count": 1,
+    "term": "troubleshooting"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "electrical blueprint reading"
+   },
+   {
+    "count": 1,
+    "phrase": "maintenance electrical blueprint"
+   },
+   {
+    "count": 1,
+    "phrase": "preventive maintenance electrical"
+   },
+   {
+    "count": 1,
+    "phrase": "troubleshooting preventive maintenance"
+   }
+  ],
+  "unique_words": 11,
+  "word_count": 11
+ },
+ "p19": {
+  "bigrams": [
+   {
+    "count": 1,
+    "phrase": "airflow kafka"
+   },
+   {
+    "count": 1,
+    "phrase": "data engineer"
+   },
+   {
+    "count": 1,
+    "phrase": "data warehousing"
+   },
+   {
+    "count": 1,
+    "phrase": "databricks snowflake"
+   },
+   {
+    "count": 1,
+    "phrase": "kafka dbt"
+   },
+   {
+    "count": 1,
+    "phrase": "snowflake airflow"
+   },
+   {
+    "count": 1,
+    "phrase": "spark databricks"
+   },
+   {
+    "count": 1,
+    "phrase": "sql server"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 1,
+    "skill": "data warehousing"
+   },
+   {
+    "count": 1,
+    "skill": "sql server"
+   },
+   {
+    "count": 1,
+    "skill": "airflow"
+   },
+   {
+    "count": 1,
+    "skill": "databricks"
+   },
+   {
+    "count": 1,
+    "skill": "etl"
+   },
+   {
+    "count": 1,
+    "skill": "kafka"
+   },
+   {
+    "count": 1,
+    "skill": "snowflake"
+   },
+   {
+    "count": 1,
+    "skill": "spark"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 2,
+    "term": "data"
+   },
+   {
+    "count": 1,
+    "term": "airflow"
+   },
+   {
+    "count": 1,
+    "term": "databricks"
+   },
+   {
+    "count": 1,
+    "term": "dbt"
+   },
+   {
+    "count": 1,
+    "term": "engineer"
+   },
+   {
+    "count": 1,
+    "term": "etl"
+   },
+   {
+    "count": 1,
+    "term": "kafka"
+   },
+   {
+    "count": 1,
+    "term": "server"
+   },
+   {
+    "count": 1,
+    "term": "snowflake"
+   },
+   {
+    "count": 1,
+    "term": "spark"
+   },
+   {
+    "count": 1,
+    "term": "sql"
+   },
+   {
+    "count": 1,
+    "term": "warehousing"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 1,
+    "phrase": "airflow kafka dbt"
+   },
+   {
+    "count": 1,
+    "phrase": "databricks snowflake airflow"
+   },
+   {
+    "count": 1,
+    "phrase": "snowflake airflow kafka"
+   },
+   {
+    "count": 1,
+    "phrase": "spark databricks snowflake"
+   }
+  ],
+  "unique_words": 13,
+  "word_count": 15
+ },
+ "p20": {
+  "bigrams": [
+   {
+    "count": 3,
+    "phrase": "customer service"
+   },
+   {
+    "count": 2,
+    "phrase": "service customer"
+   },
+   {
+    "count": 1,
+    "phrase": "communication teamwork"
+   }
+  ],
+  "nltk_version": "3.9.4",
+  "skills": [
+   {
+    "count": 3,
+    "skill": "customer service"
+   },
+   {
+    "count": 3,
+    "skill": "excel"
+   },
+   {
+    "count": 1,
+    "skill": "communication"
+   },
+   {
+    "count": 1,
+    "skill": "teamwork"
+   }
+  ],
+  "top_words": [
+   {
+    "count": 3,
+    "term": "customer"
+   },
+   {
+    "count": 3,
+    "term": "excel"
+   },
+   {
+    "count": 3,
+    "term": "service"
+   },
+   {
+    "count": 1,
+    "term": "communication"
+   },
+   {
+    "count": 1,
+    "term": "teamwork"
+   }
+  ],
+  "trigrams": [
+   {
+    "count": 2,
+    "phrase": "customer service customer"
+   },
+   {
+    "count": 2,
+    "phrase": "service customer service"
+   }
+  ],
+  "unique_words": 5,
+  "word_count": 11
+ }
+}
