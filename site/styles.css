@@ -1,0 +1,114 @@
+/* Job Posting Skills Finder. Contrast >= 4.5:1 for text (WCAG 2.2 AA). */
+:root {
+  --bg: #f7f7f5;
+  --panel: #ffffff;
+  --text: #1c1c1c;
+  --muted: #555555;
+  --line: #d9d9d4;
+  --accent: #1f5fa8;
+  --nltk: #1f5fa8;
+  --spacy: #0b7a5f;
+  --mixed: #6a3fa0;
+  --focus: #b35c00;
+  --ORG: #fde2b8;
+  --GPE: #cfe8ff;
+  --LOC: #d9f2d0;
+  --SKILL: #f1d4f7;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem; z-index: 10; }
+.skip-link:focus { left: .5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.site-header { background: #14243a; color: #fff; padding-top: 1rem; }
+.site-header a { color: #cfe3ff; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.site-header h1 { margin: 0; font-size: 1.6rem; }
+.tagline { margin: .25rem 0 0; color: #dfe7f1; }
+.site-header nav a { margin-left: 1rem; font-weight: 600; }
+.tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: 1rem; }
+.tabs button {
+  background: transparent; color: #e9eef5; border: 0; border-bottom: 3px solid transparent;
+  padding: .6rem .8rem; font: inherit; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { color: #fff; border-bottom-color: #ffb454; font-weight: 600; }
+.tabs button:hover { color: #fff; }
+
+main { padding: 1.5rem 1rem 3rem; }
+h2 { margin-top: 0; }
+.lede { color: var(--muted); max-width: 70ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; min-width: 0; }
+.panel h3 { margin: 0; font-size: 1.1rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.note, .hint { color: var(--muted); font-size: .92rem; }
+.error { color: #8c1d18; background: #fdecea; border: 1px solid #f2b8b5; padding: .5rem .75rem; border-radius: 6px; }
+
+.badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 700; color: #fff; background: #444; white-space: nowrap; }
+.badge-nltk { background: var(--nltk); }
+.badge-spacy { background: var(--spacy); }
+.badge-spacy-nltk { background: var(--mixed); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; display: flex; flex-direction: column; }
+.stat-value { font-size: 1.6rem; font-weight: 700; }
+.stat-label { color: var(--muted); }
+.findings li, .steps li { margin-bottom: .4rem; }
+
+.chart-box { position: relative; width: 100%; }
+.show-data { margin: .5rem 0 1rem; }
+.show-data summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: .92rem; margin-top: .5rem; }
+table.data th, table.data td { border-bottom: 1px solid var(--line); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+table.data th { background: #f0f0ec; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0; }
+select, input.filter, textarea, button { font: inherit; }
+select, input.filter { padding: .35rem .5rem; border: 1px solid #8a8a85; border-radius: 6px; background: #fff; }
+.filter-label { display: block; margin-top: 1rem; font-weight: 600; }
+input.filter { width: min(100%, 420px); }
+
+.legend { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.sample-text { white-space: pre-wrap; line-height: 2; background: #fbfbf9; border: 1px solid var(--line); border-radius: 6px; padding: .75rem; }
+mark.ent, .legend .ent { padding: .1rem .3rem; border-radius: 4px; color: var(--text); }
+.ent-ORG { background: var(--ORG); }
+.ent-GPE { background: var(--GPE); }
+.ent-LOC { background: var(--LOC); }
+.ent-SKILL { background: var(--SKILL); }
+.ent-label { font-size: .65rem; font-weight: 700; margin-left: .3rem; letter-spacing: .03em; vertical-align: middle; }
+
+#find-form label { display: block; font-weight: 700; margin: .75rem 0 .25rem; }
+textarea { width: 100%; padding: .6rem; border: 1px solid #8a8a85; border-radius: 6px; resize: vertical; }
+.row-between { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.buttons { display: flex; gap: .5rem; margin-top: .5rem; flex-wrap: wrap; }
+button { padding: .5rem 1rem; border-radius: 6px; border: 1px solid #8a8a85; background: #fff; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+button:disabled { opacity: .6; cursor: progress; }
+.status { min-height: 1.5rem; font-weight: 600; }
+.status.error { color: #8c1d18; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip { background: #e6eefb; color: #12345e; border: 1px solid #b9cdee; border-radius: 999px; padding: .2rem .7rem; font-weight: 600; }
+.chips-muted .chip { background: #f1f1ee; color: #333; border-color: #d0d0ca; font-weight: 400; }
+.plain-list { padding-left: 1.2rem; }
+details.help { margin: .5rem 0; }
+details.help summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); background: #fff; padding: 1rem 0 2rem; font-size: .88rem; color: #333; }
+.site-footer p { margin: .35rem 0; max-width: 100ch; }
+
+.resources section { margin-bottom: 1.5rem; }
+.resources ul { padding-left: 1.2rem; }
+.resources li { margin-bottom: .3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

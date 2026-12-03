@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Posting Skills Finder</title>
+  <meta name="description" content="Most requested skills, words, phrases, companies, locations and job titles in LinkedIn job postings, analyzed with NLTK and spaCy.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <h1>Job Posting Skills Finder</h1>
+        <p class="tagline">What LinkedIn job postings ask for, analyzed with <strong>NLTK</strong> and <strong>spaCy</strong>.</p>
+      </div>
+      <nav aria-label="Site">
+        <a href="index.html">App</a>
+        <a href="resources.html">Resources</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" id="tab-overview" aria-controls="view-overview" aria-selected="true">Overview</button>
+        <button role="tab" id="tab-skills" aria-controls="view-skills" aria-selected="false" tabindex="-1">Top skills</button>
+        <button role="tab" id="tab-context" aria-controls="view-context" aria-selected="false" tabindex="-1">Skills in context</button>
+        <button role="tab" id="tab-words" aria-controls="view-words" aria-selected="false" tabindex="-1">Words and phrases</button>
+        <button role="tab" id="tab-companies" aria-controls="view-companies" aria-selected="false" tabindex="-1">Companies</button>
+        <button role="tab" id="tab-locations" aria-controls="view-locations" aria-selected="false" tabindex="-1">Locations</button>
+        <button role="tab" id="tab-titles" aria-controls="view-titles" aria-selected="false" tabindex="-1">Job titles</button>
+        <button role="tab" id="tab-entities" aria-controls="view-entities" aria-selected="false" tabindex="-1">Entity highlights</button>
+        <button role="tab" id="tab-find" aria-controls="view-find" aria-selected="false" tabindex="-1">Find Skills for Job Posting</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="load-error" class="error" role="alert" hidden></p>
+
+    <!-- 1. Overview -->
+    <section id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      <h2>Overview</h2>
+      <div id="overview-stats" class="stats" aria-live="polite"></div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3>How it works</h3>
+          <ol class="steps">
+            <li><strong>Build time (Netlify):</strong> NLTK and spaCy read a seeded sample of LinkedIn job postings. VADER (part of NLTK) scores Glassdoor reviews for employer sentiment. The results are saved as static JSON files.</li>
+            <li><strong>In this page:</strong> the charts and tables read those JSON files. Every panel shows which library produced it.</li>
+            <li><strong>In your browser:</strong> "Find Skills for Job Posting" runs NLTK with Pyodide (Python in WebAssembly). spaCy can't run in the browser, so spaCy results are shown for the dataset only.</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h3>Key findings</h3>
+          <ul id="overview-findings" class="findings"></ul>
+        </article>
+      </div>
+      <article class="panel">
+        <h3>Who does what</h3>
+        <table class="data">
+          <caption class="sr-only">Which library produces which result</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Library</th><th scope="col">Method</th></tr></thead>
+          <tbody>
+            <tr><td>Top words, phrases (collocations)</td><td><span class="badge badge-nltk">NLTK</span></td><td>RegexpTokenizer, stopwords, FreqDist, LLR and PMI</td></tr>
+            <tr><td>Skills, frequency-based</td><td><span class="badge badge-nltk">NLTK</span></td><td>MWETokenizer dictionary match</td></tr>
+            <tr><td>Skills, syntax-based</td><td><span class="badge badge-spacy-nltk">spaCy + NLTK</span></td><td>EntityRuler SKILL label, counted with FreqDist</td></tr>
+            <tr><td>Skills in context</td><td><span class="badge badge-spacy">spaCy</span></td><td>Dependency patterns ("experience with X")</td></tr>
+            <tr><td>Entities, noun phrases</td><td><span class="badge badge-spacy">spaCy</span></td><td>NER, noun chunks, lemmas</td></tr>
+            <tr><td>Employer sentiment</td><td><span class="badge badge-nltk">NLTK</span></td><td>VADER on Glassdoor reviews</td></tr>
+            <tr><td>Find Skills for Job Posting</td><td><span class="badge badge-nltk">NLTK (in your browser)</span></td><td>Same code as the build, run in Pyodide</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- 2. Top skills -->
+    <section id="view-skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+      <h2>Top skills</h2>
+      <p class="lede">The share of postings that mention each skill, found two ways. Differences between the two views are a finding, not an error.</p>
+      <div class="grid-2">
+        <article class="panel" data-file="skills_nltk">
+          <div class="panel-head"><h3>Frequency-based</h3><span class="badge" data-badge></span></div>
+          <p class="note" data-note></p>
+          <div data-chart="skills-nltk"></div>
+        </article>
+        <article class="panel" data-file="skills">
+          <div class="panel-head"><h3>Syntax-based</h3><span class="badge" data-badge></span></div>
+          <p class="note" data-note></p>
+          <div data-chart="skills-spacy"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Skills in context -->
+    <section id="view-context" role="tabpanel" aria-labelledby="tab-context" tabindex="0" hidden>
+      <h2>Skills in context</h2>
+      <article class="panel" data-file="skills_in_context">
+        <div class="panel-head"><h3>"Experience with X", "proficient in X", "knowledge of X"</h3><span class="badge" data-badge></span></div>
+        <p class="note" data-note></p>
+        <div data-chart="context"></div>
+        <label class="filter-label" for="context-filter">Filter skills in context</label>
+        <input id="context-filter" class="filter" type="search" placeholder="Type to filter, for example excel">
+        <div class="table-wrap"><table class="data" id="context-table">
+          <caption class="sr-only">Skills found by dependency patterns</caption>
+          <thead><tr><th scope="col">Skill or phrase</th><th scope="col">Mentions</th><th scope="col">Required</th><th scope="col">Preferred</th><th scope="col">In skills list</th><th scope="col">Example sentence</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <!-- 4. Words and phrases -->
+    <section id="view-words" role="tabpanel" aria-labelledby="tab-words" tabindex="0" hidden>
+      <h2>Words and phrases</h2>
+      <div class="grid-2">
+        <article class="panel" data-file="top_words">
+          <div class="panel-head"><h3>Top words</h3><span class="badge" data-badge></span></div>
+          <p class="note" data-note></p>
+          <div data-chart="words"></div>
+        </article>
+        <article class="panel" data-file="collocations">
+          <div class="panel-head"><h3>Top phrases (collocations)</h3><span class="badge" data-badge></span></div>
+          <p class="note" data-note></p>
+          <div class="controls">
+            <label for="phrase-n">Phrase length</label>
+            <select id="phrase-n"><option value="bigrams">Two words</option><option value="trigrams">Three words</option></select>
+            <label for="phrase-measure">Ranked by</label>
+            <select id="phrase-measure"><option value="llr">Log-likelihood ratio (frequency for three words)</option><option value="pmi">PMI</option></select>
+          </div>
+          <div data-chart="phrases"></div>
+        </article>
+      </div>
+      <article class="panel" data-file="noun_chunks">
+        <div class="panel-head"><h3>Noun phrases</h3><span class="badge" data-badge></span></div>
+        <p class="note" data-note></p>
+        <div data-chart="chunks"></div>
+      </article>
+    </section>
+
+    <!-- 5. Companies -->
+    <section id="view-companies" role="tabpanel" aria-labelledby="tab-companies" tabindex="0" hidden>
+      <h2>Companies</h2>
+      <div class="grid-2">
+        <article class="panel" data-file="sentiment">
+          <div class="panel-head"><h3>Employer sentiment from reviews</h3><span class="badge" data-badge></span></div>
+          <p class="note" data-note></p>
+          <div data-chart="sentiment-company"></div>
+        </article>
+        <article class="panel" data-file="sentiment">
+          <div class="panel-head"><h3>Sentiment by star rating</h3><span class="badge" data-badge></span></div>
+          <p class="note">A check on VADER: mean compound score for reviews with each Glassdoor star rating.</p>
+          <div data-chart="sentiment-rating"></div>
+        </article>
+      </div>
+      <article class="panel" data-file="companies">
+        <div class="panel-head"><h3>Companies in the postings</h3><span class="badge" data-badge></span></div>
+        <p class="note" data-note></p>
+        <label class="filter-label" for="company-filter">Filter companies</label>
+        <input id="company-filter" class="filter" type="search" placeholder="Type a company name">
+        <div class="table-wrap"><table class="data" id="company-table">
+          <caption class="sr-only">Companies, postings, top skills and employer sentiment</caption>
+          <thead><tr><th scope="col">Company</th><th scope="col">Postings</th><th scope="col">Top skills</th><th scope="col">Employer sentiment (reviews)</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <!-- 6. Locations -->
+    <section id="view-locations" role="tabpanel" aria-labelledby="tab-locations" tabindex="0" hidden>
+      <h2>Locations</h2>
+      <article class="panel" data-file="locations">
+        <div class="panel-head"><h3>Where the postings are</h3><span class="badge" data-badge></span></div>
+        <p class="note" data-note></p>
+        <div data-chart="locations"></div>
+        <label class="filter-label" for="location-filter">Filter locations</label>
+        <input id="location-filter" class="filter" type="search" placeholder="Type a city or state">
+        <div class="table-wrap"><table class="data" id="location-table">
+          <caption class="sr-only">Locations, postings and top skills</caption>
+          <thead><tr><th scope="col">Location</th><th scope="col">Postings</th><th scope="col">Top skills</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <!-- 7. Job titles -->
+    <section id="view-titles" role="tabpanel" aria-labelledby="tab-titles" tabindex="0" hidden>
+      <h2>Job titles</h2>
+      <article class="panel" data-file="titles">
+        <div class="panel-head"><h3>Most common job titles</h3><span class="badge" data-badge></span></div>
+        <p class="note" data-note></p>
+        <div data-chart="titles"></div>
+        <label class="filter-label" for="title-filter">Filter job titles</label>
+        <input id="title-filter" class="filter" type="search" placeholder="Type a job title">
+        <div class="table-wrap"><table class="data" id="title-table">
+          <caption class="sr-only">Job titles, postings and top skills</caption>
+          <thead><tr><th scope="col">Job title</th><th scope="col">Postings</th><th scope="col">Top skills</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <!-- 8. Entity highlights -->
+    <section id="view-entities" role="tabpanel" aria-labelledby="tab-entities" tabindex="0" hidden>
+      <h2>Entity highlights</h2>
+      <article class="panel" data-file="samples">
+        <div class="panel-head"><h3>Posting excerpts</h3><span class="badge" data-badge></span></div>
+        <p class="note">Organizations, places and skills that spaCy found in sample postings. Names of people are hidden. Entity highlighting is shown for dataset samples only; a posting you paste is analyzed with NLTK in your browser.</p>
+        <div class="legend" aria-label="Legend">
+          <span class="ent ent-ORG">ORG organization</span>
+          <span class="ent ent-GPE">GPE city, state, country</span>
+          <span class="ent ent-LOC">LOC other location</span>
+          <span class="ent ent-SKILL">SKILL skill</span>
+        </div>
+        <div class="controls">
+          <label for="sample-select">Excerpt</label>
+          <select id="sample-select"></select>
+        </div>
+        <div id="sample-text" class="sample-text"></div>
+      </article>
+      <article class="panel" data-file="entities">
+        <div class="panel-head"><h3>Entities mentioned in descriptions</h3><span class="badge" data-badge></span></div>
+        <p class="note" data-note></p>
+        <div class="grid-3">
+          <div data-chart="ent-ORG"></div>
+          <div data-chart="ent-GPE"></div>
+          <div data-chart="ent-LOC"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 9. Find Skills for Job Posting -->
+    <section id="view-find" role="tabpanel" aria-labelledby="tab-find" tabindex="0" hidden>
+      <h2>Find Skills for Job Posting</h2>
+      <article class="panel">
+        <div class="panel-head"><h3>Analyze a job description</h3><span class="badge badge-nltk">NLTK (in your browser)</span></div>
+        <p class="note">Skills are matched with NLTK against our skills list. spaCy results (entities, noun phrases) are shown for the dataset only, because spaCy can't run in the browser.</p>
+        <details class="help">
+          <summary>How to use it</summary>
+          <ol>
+            <li>Open a job posting on any job site.</li>
+            <li>Copy the text of the job description (not the link).</li>
+            <li>Paste it in the box below and select <strong>Find skills</strong>.</li>
+          </ol>
+          <p>The first run downloads Python and NLTK (a few MB) and can take up to a minute. Later runs take about a second. Your text stays in your browser; nothing is uploaded.</p>
+        </details>
+        <form id="find-form" novalidate>
+          <label for="posting">Paste the job description text</label>
+          <textarea id="posting" name="posting" rows="10" maxlength="20000" placeholder="Paste the full job description here (not a link)." aria-describedby="posting-count posting-hint"></textarea>
+          <div class="row-between">
+            <span id="posting-hint" class="hint">Python loads on first use (a few MB).</span>
+            <span id="posting-count" class="hint" aria-live="off">0 / 20,000 characters</span>
+          </div>
+          <div class="buttons">
+            <button type="submit" id="find-button" class="primary">Find skills</button>
+            <button type="button" id="example-button">Use an example</button>
+            <button type="button" id="clear-button">Clear</button>
+          </div>
+        </form>
+        <p id="find-status" class="status" role="status" aria-live="polite"></p>
+        <div id="find-results" aria-live="polite" hidden>
+          <h4>Skills found</h4>
+          <ul id="skill-chips" class="chips" data-testid="skill-chips" aria-label="Skills found"></ul>
+          <p id="find-empty" class="note" hidden>No skills from our list were found. Here are the most frequent words instead.</p>
+          <p id="find-count" class="note"></p>
+          <div class="grid-2">
+            <div>
+              <h4>Top words</h4>
+              <div id="find-words"></div>
+            </div>
+            <div>
+              <h4>Top phrases</h4>
+              <ul id="find-phrases" class="plain-list"></ul>
+            </div>
+          </div>
+          <h4>Most requested skills in our dataset that this posting doesn't mention</h4>
+          <ul id="find-missing" class="chips chips-muted"></ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="resources.html">Resources, sources and licenses</a></p>
+      <p id="footer-attribution">Job postings: "LinkedIn Job Postings (2023–2024)" by Arsh Koneru et al., Kaggle, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (mirror: datastax/linkedin_job_listings on Hugging Face). Sampled and aggregated; derived data in this app is shared under CC BY-SA 4.0.</p>
+      <p>Employer reviews: "Glassdoor Job Reviews" by David Gauthier (Kaggle), via the Hugging Face mirror sohaibmalik/glassdoor_reviews (Apache-2.0). Used for sentiment only.</p>
+      <p>Skill vocabulary seed: "data_jobs" by Luke Barousse, Hugging Face, Apache-2.0.</p>
+      <p>NLP: NLTK (Apache-2.0) with VADER (Hutto &amp; Gilbert, 2014); spaCy and en_core_web_sm (MIT). Browser Python: Pyodide (MPL-2.0). Charts: Chart.js (MIT).</p>
+      <p id="footer-build" class="hint"></p>
+    </div>
+  </footer>
+</body>
+</html>

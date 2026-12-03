@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources · Job Posting Skills Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div>
+        <h1>Resources</h1>
+        <p class="tagline">Every link the Job Posting Skills Finder relies on.</p>
+      </div>
+      <nav aria-label="Site">
+        <a href="index.html">App</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+      </nav>
+    </div>
+    <div class="wrap" style="height:1rem"></div>
+  </header>
+
+  <main id="main" class="wrap resources">
+    <section aria-labelledby="r-libs">
+      <h2 id="r-libs">Libraries and model (official docs)</h2>
+      <h3>NLTK</h3>
+      <ul>
+        <li><a href="https://www.nltk.org/">NLTK home (nltk.org)</a></li>
+        <li><a href="https://www.nltk.org/api/nltk.tokenize.html">Tokenizers: RegexpTokenizer, MWETokenizer, word_tokenize</a></li>
+        <li><a href="https://www.nltk.org/api/nltk.sentiment.vader.html">VADER sentiment (SentimentIntensityAnalyzer)</a></li>
+        <li><a href="https://www.nltk.org/howto/collocations.html">Collocations HOWTO (finders, PMI, likelihood ratio, Spearman)</a></li>
+        <li><a href="https://www.nltk.org/api/nltk.probability.FreqDist.html">FreqDist</a></li>
+        <li><a href="https://www.nltk.org/book/ch02.html">NLTK Book, chapter 2 (stopwords, conditional frequency distributions)</a></li>
+        <li><a href="https://www.nltk.org/data.html">Installing NLTK data</a></li>
+      </ul>
+      <h3>spaCy</h3>
+      <ul>
+        <li><a href="https://spacy.io/">spaCy home (spacy.io)</a></li>
+        <li><a href="https://spacy.io/models/en#en_core_web_sm">en_core_web_sm model card</a></li>
+        <li><a href="https://spacy.io/usage/rule-based-matching">Rule-based matching: EntityRuler and PhraseMatcher</a></li>
+        <li><a href="https://spacy.io/usage/visualizers">displaCy visualizers</a></li>
+        <li><a href="https://spacy.io/usage/linguistic-features">Linguistic features: entities, noun chunks, lemmas, dependencies</a></li>
+        <li><a href="https://spacy.io/usage/processing-pipelines">Processing pipelines (nlp.pipe)</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="r-browser">
+      <h2 id="r-browser">Browser and charts</h2>
+      <ul>
+        <li><a href="https://pyodide.org/en/stable/">Pyodide (pyodide.org)</a></li>
+        <li><a href="https://pyodide.org/en/stable/usage/packages-in-pyodide.html">Packages built into Pyodide (nltk yes, spaCy no)</a></li>
+        <li><a href="https://pyodide.org/en/stable/usage/webworker.html">Using Pyodide in a Web Worker</a></li>
+        <li><a href="https://pyodide.org/en/stable/usage/downloading-and-deploying.html">Downloading and deploying Pyodide (CDN)</a></li>
+        <li><a href="https://www.chartjs.org/docs/latest/">Chart.js documentation</a></li>
+        <li><a href="https://www.chartjs.org/docs/latest/general/accessibility.html">Chart.js accessibility</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="r-hosting">
+      <h2 id="r-hosting">Hosting</h2>
+      <ul>
+        <li><a href="https://docs.netlify.com/build/configure-builds/file-based-configuration/">Netlify file-based configuration (netlify.toml)</a></li>
+        <li><a href="https://docs.netlify.com/build/configure-builds/available-software-at-build-time/">Netlify build image and Python version</a></li>
+        <li><a href="https://docs.netlify.com/build/configure-builds/manage-dependencies/">Netlify: manage dependencies (requirements.txt)</a></li>
+        <li><a href="https://docs.netlify.com/build/functions/overview/">Netlify Functions overview (not used: no Python functions)</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="r-data">
+      <h2 id="r-data">Data and attribution</h2>
+      <ul>
+        <li>Job postings (primary): <a href="https://www.kaggle.com/datasets/arshkon/linkedin-job-postings">"LinkedIn Job Postings (2023–2024)" by Arsh Koneru et al. on Kaggle</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Hugging Face mirror used by the build: <a href="https://hf.co/datasets/datastax/linkedin_job_listings">datastax/linkedin_job_listings</a>. We sampled, cleaned and aggregated it. <strong>The derived data in this app (site/data/*.json) is shared under CC BY-SA 4.0.</strong></li>
+        <li>Employer reviews (secondary, sentiment only): <a href="https://www.kaggle.com/datasets/davidgauthier/glassdoor-job-reviews">"Glassdoor Job Reviews" by David Gauthier on Kaggle</a>, via the Hugging Face mirror <a href="https://hf.co/datasets/sohaibmalik/glassdoor_reviews">sohaibmalik/glassdoor_reviews</a> (Apache-2.0 tag).</li>
+        <li>Skill vocabulary seed: <a href="https://hf.co/datasets/lukebarousse/data_jobs">lukebarousse/data_jobs</a> by Luke Barousse (Apache-2.0).</li>
+        <li>VADER citation: Hutto, C.J. &amp; Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, June 2014.</li>
+        <li>Licenses: <a href="https://github.com/nltk/nltk/blob/develop/LICENSE.txt">NLTK (Apache-2.0)</a>, <a href="https://github.com/explosion/spaCy/blob/master/LICENSE">spaCy (MIT)</a>, <a href="https://github.com/pyodide/pyodide/blob/main/LICENSE">Pyodide (MPL-2.0)</a>, Chart.js (MIT), <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="r-project">
+      <h2 id="r-project">Project</h2>
+      <ul>
+        <li><a href="https://github.com/rediaz75/NLPFinal">GitHub repository: rediaz75/NLPFinal</a></li>
+        <li><a href="https://github.com/rediaz75/NLPFinal#deploy-to-netlify">Step-by-step guide: deploy to Netlify (README)</a></li>
+        <li><a href="https://github.com/rediaz75/NLPFinal/blob/main/docs/report.md">Project report</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><a href="index.html">Back to the app</a></p>
+      <p>Job postings: "LinkedIn Job Postings (2023–2024)" by Arsh Koneru et al., Kaggle, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (mirror: datastax/linkedin_job_listings on Hugging Face). Sampled and aggregated; derived data in this app is shared under CC BY-SA 4.0.</p>
+      <p>Employer reviews: "Glassdoor Job Reviews" by David Gauthier (Kaggle), via the Hugging Face mirror sohaibmalik/glassdoor_reviews (Apache-2.0). Used for sentiment only.</p>
+      <p>Skill vocabulary seed: "data_jobs" by Luke Barousse, Hugging Face, Apache-2.0.</p>
+      <p>NLP: NLTK (Apache-2.0) with VADER (Hutto &amp; Gilbert, 2014); spaCy and en_core_web_sm (MIT). Browser Python: Pyodide (MPL-2.0). Charts: Chart.js (MIT).</p>
+    </div>
+  </footer>
+</body>
+</html>
