@@ -28,7 +28,7 @@ For comparison: `en_core_web_md` is 31 MB (ENTS_F 0.85), `en_core_web_lg` is 382
 
 ## NER label scheme
 `CARDINAL, DATE, EVENT, FAC, GPE, LANGUAGE, LAW, LOC, MONEY, NORP, ORDINAL, ORG, PERCENT, PERSON, PRODUCT, QUANTITY, TIME, WORK_OF_ART`. Use `spacy.explain(label)` for descriptions.
-Project-relevant labels: `ORG` (companies), `GPE`/`LOC` (locations), `PRODUCT`, `MONEY`, `PERSON` (managers named in reviews: do not display these, for privacy).
+Project-relevant labels: `ORG` (companies), `GPE`/`LOC` (locations), `PRODUCT`, `MONEY`, `PERSON` (recruiters named in postings: do not display these, for privacy).
 
 ## Install in requirements.txt (no `spacy download` step needed)
 ```

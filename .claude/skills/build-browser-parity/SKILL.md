@@ -10,5 +10,5 @@ Read first: `../../../knowledge/qa-evaluator/parity-testing.md`, `../../../knowl
 - **Pin** `nltk==3.9.4` in `requirements.txt` (Pyodide 314.0.8 ships 3.9.4). Changing the Pyodide version means rechecking this.
 - Same NLTK data files in `nltk_data/` and `nltk_data.zip`.
 - `nlp_core` imports only stdlib + nltk; no spaCy, pandas or numpy.
-- Parity test: fixture reviews → JSON from CPython vs. Pyodide (Node) must match; floats within 1e-9.
+- Parity test: fixture job descriptions + `skill_vocab.json` → JSON from CPython vs. Pyodide (Node) must match; floats within 1e-9.
 - If parity fails: diff versions first, then data files, then tokenizer regex (Python `re` is identical in Pyodide).

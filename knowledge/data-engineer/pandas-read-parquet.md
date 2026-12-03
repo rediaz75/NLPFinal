@@ -15,8 +15,11 @@ Source: https://pandas.pydata.org/docs/reference/api/pandas.read_parquet.html (p
 
 ```python
 import pandas as pd
-COLS = ["firm", "job_title", "location", "overall_rating", "headline", "pros", "cons", "date_review"]
-df = pd.read_parquet(LOCAL_OR_URL, columns=COLS)
-df = df.dropna(subset=["pros", "cons"], how="all").sample(n=20000, random_state=42)
+POST_COLS = ["job_id", "company_name", "title", "location", "description", "skills_desc", "formatted_experience_level"]
+posts = pd.concat(pd.read_parquet(f, columns=POST_COLS) for f in POSTING_SHARDS)   # 2 shards
+posts = posts.dropna(subset=["description"]).drop_duplicates(subset=["description"]).sample(n=10000, random_state=42)
+
+REVIEW_COLS = ["firm", "overall_rating", "headline", "pros", "cons"]
+reviews = pd.read_parquet(REVIEW_FILE, columns=REVIEW_COLS)
 ```
-Memory: 135 MB of compressed Parquet with 8 text columns fits in the build machine's memory. Reading by column keeps it small.
+Memory: read one posting shard at a time with only the needed columns, sample, then concatenate. This fits in the build machine's memory. Reading by column keeps it small.

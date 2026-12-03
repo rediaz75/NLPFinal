@@ -4,8 +4,8 @@ Source: https://spacy.io/usage/visualizers
 
 - Styles: `dep` (dependency parse), `ent` (entities), `span` (overlapping spans).
 - `displacy.serve(doc, style="ent")` spins up a web server. **We do not use it**: Netlify has no server.
-- `displacy.render(docs, style="ent", page=True, minify=True)` "works the same way, but returns a string containing the markup". **Use this at build time** to write static HTML for sample reviews.
-- Entity options: `ents` (which labels to show) and `colors` (label → color, needed for custom labels like `TOPIC`).
+- `displacy.render(docs, style="ent", page=True, minify=True)` "works the same way, but returns a string containing the markup". **Use this at build time** to write static HTML for sample posting excerpts.
+- Entity options: `ents` (which labels to show) and `colors` (label → color, needed for custom labels like `SKILL`).
 - Long texts: pass `list(doc.sents)` to render one visualization per sentence.
 - Titles: `doc.user_data["title"] = "..."`.
 

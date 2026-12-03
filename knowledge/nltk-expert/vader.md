@@ -28,7 +28,8 @@ sia.polarity_scores("Great culture, but the hours are NOT good!!")
 | `normalize(score, alpha=15)` | Normalizes the summed valence to [−1, 1]: this is `compound` |
 
 ## Project usage
-- Score `headline`, `pros` and `cons` separately for each Glassdoor review. Also score `headline + pros + cons` combined.
+- VADER runs **only on the secondary Glassdoor reviews dataset**, at build time. It gives employer sentiment per company, joined to postings on a normalized company name. It is **not** used on job postings: job ads are uniformly upbeat (docs/01-nltk.md §1.5).
+- Score `headline`, `pros` and `cons` separately for each review. Also score `headline + pros + cons` combined.
 - Common thresholds from the VADER authors: compound ≥ 0.05 positive, ≤ −0.05 negative, otherwise neutral.
 - Evaluation: correlate mean compound with `overall_rating` (1–5). Expect `pros` to skew positive and `cons` to skew negative. That is a good sanity check.
-- Pure Python + lexicon file, so the same code runs in Pyodide for "Analyze your own review".
+- The browser feature ("Find Skills for Job Posting") does **not** use VADER, so `vader_lexicon` is not shipped to the browser.

@@ -7,8 +7,9 @@ description: "Build the static site in site/ with plain HTML, CSS and ES modules
 Read first: `../../../knowledge/frontend-viz/` (all files).
 
 - Plain `index.html` + `app.js` (ES module) + `styles.css`. No build tool required; Netlify publishes `site/` as-is.
-- Views (tabs or sections): Overview, Words & Phrases, Companies, Locations, Job Titles, Entities (samples), Analyze your own review.
+- Views (tabs or sections): Overview, Top Skills, Words & Phrases, Companies (with employer sentiment from reviews), Locations, Job Titles, Entity Highlights (samples), **Find Skills for Job Posting** (paste text), Resources page.
+- Every panel shows a library badge from the JSON `library` field: **NLTK**, **spaCy** or **spaCy + NLTK**.
 - Data: `const data = await (await fetch("/data/top_words.json")).json()`; fetch lazily per tab.
-- Render user/dataset text with `textContent` only. Never `innerHTML` with review text.
+- Render pasted and dataset text with `textContent` only. Never `innerHTML` with posting text.
 - CDN scripts pinned to versions (Chart.js `@4`, Pyodide `v314.0.8`). Add `<link rel="preconnect" href="https://cdn.jsdelivr.net">`.
-- Footer shows attribution from `meta.json`.
+- Footer shows attribution from `meta.json` (CC BY-SA 4.0 for postings-derived data) and links to the Resources page.

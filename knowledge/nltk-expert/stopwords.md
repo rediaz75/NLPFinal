@@ -26,5 +26,5 @@ The book's content-fraction example:
 - `stopwords.words('english')` returns a **list**. Convert it to a `set` once for fast lookups.
 - Lowercase tokens before checking (`w.lower() not in STOP`), as the book does.
 - The list contains negations such as `not`, `no`, `nor`, `don`, `shouldn`. **Do not remove stopwords before VADER**: VADER needs negations (see [vader.md](vader.md)). Remove them only for frequency and collocation counts.
-- Add a **domain stoplist** for review text, for example "company", "work", "working", "job", "employee", "people", "place", "lot", "get", "good"/"great" (for skill counts only). Keep it in `pipeline/domain_stopwords.txt` so that the build and the browser share it.
+- Add a **domain stoplist** for job postings (docs/01-nltk.md §1.2), for example "experience", "work", "team", "job", "role", "opportunity", "company", "including", "ability", "strong", "years", "required", "preferred", "position", "candidate", "equal", "employer", "benefits" and "status". Build it from words in more than about 50% of postings, then review it by hand. Keep it in `pipeline/domain_stopwords.txt` so that the build and the browser share it.
 - Data package: `stopwords` (see [data-downloads.md](data-downloads.md)).

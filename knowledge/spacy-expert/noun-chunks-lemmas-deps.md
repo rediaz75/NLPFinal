@@ -13,7 +13,7 @@ for chunk in doc.noun_chunks:
 # insurance liability | liability | dobj | shift
 # manufacturers | manufacturers | pobj | toward
 ```
-Project use: noun chunks in `pros`/`cons` ("work life balance", "senior management", "career progression") are candidate **topic/skill phrases**. Strip leading determiners and pronouns, lemmatize, then count with NLTK `FreqDist`.
+Project use: noun chunks in descriptions ("data visualization tools", "relational databases", "customer service experience") are candidate **topic/skill phrases**. Strip leading determiners and pronouns, lemmatize, then count with NLTK `FreqDist`.
 
 ## Lemmatization (v3)
 > "spaCy provides two pipeline components for lemmatization: 1. The `Lemmatizer` component provides lookup and rule-based lemmatization methods ... 2. The `EditTreeLemmatizer` component provides a trainable lemmatizer."
@@ -38,8 +38,8 @@ for token in doc:
 ```
 Other useful attributes: `token.lefts`, `token.rights`, `token.subtree`, `token.ancestors` and `token.conjuncts` (coordinated items, e.g. "pay **and** benefits").
 
-## Project patterns for reviews
-- Adjective → noun opinions: `amod` children of nouns ("**great** culture", "**poor** management") give aspect–opinion pairs that complement VADER.
-- `nsubj` + `acomp` ("management **is** **terrible**"): the subject noun is the aspect and the adjective complement is the opinion.
-- Expand lists with `token.conjuncts`.
+## Project patterns for job postings (docs/02-spacy.md §2.5)
+- **Skills in context:** a head noun in {experience, proficiency, knowledge, familiarity, expertise} → `prep` child (with/in/of) → `pobj`. Expand the `pobj` with `token.conjuncts` ("experience with **Python**, **SQL** and **Tableau**").
+- **Required vs. preferred:** check the sentence for "required"/"must" vs. "preferred"/"nice to have"/"a plus".
+- Keep the original case of tech tokens (`C++`, `R`, `Go`). Only lemmatize tokens that are not in the skill vocabulary.
 - Dependency label set for `en_core_web_sm` is listed in [en-core-web-sm.md](en-core-web-sm.md) source (ClearNLP labels: `amod`, `acomp`, `nsubj`, `dobj`, `pobj`, `prep`, `conj`, `compound`, …).

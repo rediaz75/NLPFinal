@@ -5,7 +5,9 @@ Read every file below before answering. When a note and your memory disagree, tr
 
 | File | Topic |
 |------|-------|
-| [review-dataset.md](review-dataset.md) | The primary corpus: Glassdoor reviews (schema, size, URL) |
+| [postings-dataset.md](postings-dataset.md) | The primary corpus: LinkedIn job postings (schema, size, URLs, CC BY-SA) |
+| [reviews-dataset.md](reviews-dataset.md) | The secondary corpus: Glassdoor reviews, used only for sentiment per company |
+| [skill-vocabulary.md](skill-vocabulary.md) | Where the skills list comes from (used by spaCy at build time and NLTK in the browser) |
 | [hf-parquet.md](hf-parquet.md) | How Hugging Face serves auto-converted Parquet files (no login) |
 | [pandas-read-parquet.md](pandas-read-parquet.md) | Reading only the columns we need, with filters |
 | [json-contract.md](json-contract.md) | The JSON files the build must write (you maintain this) |

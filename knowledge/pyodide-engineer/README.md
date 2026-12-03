@@ -10,5 +10,11 @@ Read every file below before answering. When a note and your memory disagree, tr
 | [files-and-nltk-data.md](files-and-nltk-data.md) | Virtual file system, `unpackArchive`, shipping NLTK data to the browser |
 | [deployment.md](deployment.md) | CDN vs. self-hosting, file list, MIME/CORS requirements on Netlify |
 
-Your feature: **"Analyze your own review"**. It runs the shared `nlp_core.py` (NLTK only) in the browser: tokens, top words, collocations and VADER scores.
+Your feature: **"Find Skills for Job Posting"**. The user pastes the **text** of a job description (no URLs) into a field. The shared `nlp_core.analyze(text, skill_vocab)` runs with NLTK only, in the browser, and returns:
+- the skills found (`MWETokenizer` matching against `/data/skill_vocab.json`);
+- top words;
+- top bigrams and trigrams;
+- a word count.
+
+VADER is not part of this feature: job ads are uniformly upbeat (see docs/01-nltk.md §1.5).
 Project context: [../../CLAUDE.md](../../CLAUDE.md), [../../docs/04-netlify-deployment.md](../../docs/04-netlify-deployment.md).

@@ -17,4 +17,4 @@ Bad: a canvas without a role/label, or fallback text like "Your browser does not
 - Every chart: `role="img"` plus an `aria-label` that states the main finding ("Top cons words: management, pay, hours").
 - Every chart has a "Show data" `<table>` with the same numbers (keyboard-reachable `<details>`).
 - Sentiment colors must not be the only signal: also show labels ("positive/neutral/negative") and numbers.
-- The review textarea has a `<label>`. Results go into an `aria-live="polite"` region.
+- The job-description textarea has a visible `<label>`. Results go into an `aria-live="polite"` region.

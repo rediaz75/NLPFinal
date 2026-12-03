@@ -36,8 +36,8 @@ From the NLTK Book chapter 2:
 >>> cfd.tabulate(conditions=genres, samples=modals)
 ```
 
-Use it in this project for **top words per company** (`(firm, word)`), **per location** and **per job title**. `cfd[cond].most_common(10)` gives each group's top words.
+Use it in this project for **top words per company** (`(company_name, word)`), **per location** and **per job title**. `cfd[cond].most_common(10)` gives each group's top words.
 
 ## Project rules
-- Document frequency (how many reviews mention a word) = build a `FreqDist` over `set(tokens)` per review. Report it next to raw counts.
+- Document frequency (how many postings mention a word or skill) = build a `FreqDist` over `set(tokens)` per posting. This is the main metric for skills ("asked for in 23% of postings"). Report it next to raw counts.
 - Serialize as `[{"term": t, "count": c}]`, not as a Python dict repr.

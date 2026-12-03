@@ -12,7 +12,7 @@ docs = nlp.pipe(texts, n_process=2, batch_size=2000)
 - Multiprocessing: `nlp.pipe(texts, n_process=4)`, or `n_process=-1` for all CPUs ("use with caution!").
 - The docs warn: "starting many processes with multiprocessing can add a lot of overhead", especially with the `spawn` start method. "For shorter tasks and in particular with spawn, it can be faster to use a smaller number of processes with a larger batch size. The optimal batch_size setting will depend on the pipeline components, the length of your documents, the number of processes and how much memory is available."
 - Project default on Netlify: `n_process=1`, `batch_size=256–1000`. Measure before raising `n_process`.
-- To keep metadata (review id, firm) aligned, use `nlp.pipe(((text, ctx) for ...), as_tuples=True)`.
+- To keep metadata (job id, company) aligned, use `nlp.pipe(((text, ctx) for ...), as_tuples=True)`.
 
 ## Disabling, excluding and modifying components
 > "If you don't need a particular component of the pipeline – for example, the tagger or the parser, you can disable or exclude it. This can sometimes make a big difference and improve loading and inference speed."

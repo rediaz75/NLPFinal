@@ -5,8 +5,11 @@ Sources: user decisions recorded in [../../docs/expert-roster.md](../../docs/exp
 ## Locked (change only if the user says so)
 1. **Everything runs on Netlify.** No outside servers, APIs or databases.
 2. **Build-time NLP.** NLTK + spaCy run in `pipeline/build_data.py` during the Netlify build and write static JSON to `site/data/`.
-3. **Browser NLP.** NLTK (3.9.4) runs in Pyodide inside a Web Worker for "Analyze your own review". spaCy never runs in the browser.
-4. **Dataset.** Glassdoor reviews (HF `sohaibmalik/glassdoor_reviews`, Parquet, no login), seeded sample.
+3. **Browser NLP.** NLTK (3.9.4) runs in Pyodide inside a Web Worker for **"Find Skills for Job Posting"**. The user **pastes the job description text** (no URL fetching). spaCy never runs in the browser.
+4. **Datasets.**
+   - Primary: **LinkedIn job postings** (HF `datastax/linkedin_job_listings`, mirror of Kaggle `arshkon/linkedin-job-postings`, CC BY-SA 4.0) for words, phrases, skills, entities, companies, locations and titles.
+   - Secondary: **Glassdoor reviews** (HF `sohaibmalik/glassdoor_reviews`) for VADER sentiment per company only.
+   - Both are Parquet, no login, seeded samples.
 5. **No Python in Netlify Functions.** Functions are TS/JS. Go-via-Lambda is deprecated (rejected from July 1, 2027).
 6. **One shared module.** `nlp_core.py` is imported by the build and copied to `site/py/` for Pyodide (parity).
 

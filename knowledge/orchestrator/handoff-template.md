@@ -17,8 +17,8 @@ Routing cheatsheet:
 |-----------------|---------|
 | tokens, stopwords, FreqDist, collocations, VADER | nltk-expert |
 | entities, noun chunks, lemmas, matchers, displaCy | spacy-expert |
-| loading/sampling/cleaning reviews, JSON schemas | data-engineer |
-| running NLTK in the browser, worker, nltk_data.zip | pyodide-engineer |
+| loading/sampling/cleaning postings and reviews, skill vocabulary, JSON schemas | data-engineer |
+| "Find Skills for Job Posting" in the browser, worker, nltk_data.zip | pyodide-engineer |
 | page, charts, accessibility | frontend-viz |
 | netlify.toml, build image, Python version, build time | netlify-engineer |
 | tests, parity, metrics | qa-evaluator |

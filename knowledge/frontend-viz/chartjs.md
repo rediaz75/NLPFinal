@@ -25,9 +25,10 @@ Source: https://www.chartjs.org/docs/latest/getting-started/
 ## Project charts
 | View | Chart | Data file |
 |------|-------|-----------|
-| Top words (pros vs. cons) | Horizontal bar (`indexAxis: 'y'`), two datasets | `top_words.json` |
+| Top skills | Horizontal bar (`indexAxis: 'y'`), share of postings | `skills.json` |
+| Top words | Horizontal bar | `top_words.json` |
 | Top phrases | Horizontal bar, sorted by LLR | `collocations.json` |
-| Sentiment by star rating | Bar of mean compound per rating 1–5 | `sentiment.json` |
+| Employer sentiment (reviews) | Bar of mean compound per company; bar per star rating 1–5 | `sentiment.json` |
 | Companies | Sortable table + bar of mean compound | `companies.json` |
 | Locations / titles | Tables with search filter | `locations.json`, `titles.json` |
-| Your review | Small bars for neg/neu/pos + compound gauge | live, from Pyodide |
+| Find Skills for Job Posting | Skill chips + small horizontal bar of top words | live, from Pyodide |

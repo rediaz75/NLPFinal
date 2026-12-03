@@ -10,10 +10,11 @@ Read first: `../../../knowledge/qa-evaluator/pytest.md`.
 - Floats: `pytest.approx(x, abs=1e-4)`. Temp output: `tmp_path`.
 - Example:
 ```python
-def test_vader_pros_positive():
-    assert nlp_core.analyze("Great pay and friendly team!")["sentiment"]["compound"] > 0.05
+def test_finds_multiword_skills():
+    out = nlp_core.analyze("Experience with Power BI, SQL and C++ required.", ["power bi", "sql", "c++"])
+    assert {s["skill"] for s in out["skills"]} == {"power bi", "sql", "c++"}
 def test_build_small(tmp_path):
-    build_data.main(["--input","tests/fixtures/reviews_50.parquet","--out",str(tmp_path)])
-    assert (tmp_path/"top_words.json").exists()
+    build_data.main(["--postings","tests/fixtures/postings_50.parquet","--reviews","tests/fixtures/reviews_50.parquet","--out",str(tmp_path)])
+    assert (tmp_path/"skills.json").exists()
 ```
 - Mark slow spaCy tests `@pytest.mark.slow`; run `pytest -q -m "not slow"` locally, everything in CI.

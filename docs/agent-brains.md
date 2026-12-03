@@ -41,7 +41,7 @@ Each knowledge folder holds notes taken from the official docs, with source link
 | spacy-expert | spacy.io |
 | pyodide-engineer | pyodide.org |
 | netlify-engineer | docs.netlify.com |
-| data-engineer | Hugging Face and pandas docs |
+| data-engineer | Hugging Face and pandas docs, dataset cards (postings, reviews, skill vocabulary) |
 | frontend-viz | Chart.js and spaCy displaCy |
 | qa-evaluator | pytest, Playwright, NLTK HOWTOs |
 | docs-writer | license texts and the style guide |

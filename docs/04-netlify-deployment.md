@@ -51,7 +51,7 @@ These apply to **JS/TS** functions only. A function could filter or search the p
 | # | Architecture | NLTK + spaCy both used? | Netlify-only? | Interactivity | Verdict |
 |---|--------------|------------------------|---------------|---------------|---------|
 | A | **Build-time Python → static JSON → static front end** | ✅ both, in the build | ✅ | Filter, sort and drill into precomputed results instantly | **Recommended core** |
-| B | A + **Pyodide "Analyze your own posting" panel** (NLTK live in browser; spaCy results only for the dataset) | ✅ (spaCy in build, NLTK in build and browser) | ✅ | Adds live NLTK on pasted text | **Recommended stretch goal** |
+| B | A + **Pyodide "Find Skills for Job Posting" panel** (NLTK live in browser; spaCy results only for the dataset) | ✅ (spaCy in build, NLTK in build and browser) | ✅ | Adds live NLTK on pasted text | **Recommended stretch goal** |
 | C | Python API hosted elsewhere (Render, Fly.io, HF Spaces) and Netlify front end calling it | ✅ live | ❌ needs a second host | Full live spaCy on any text | Only if live spaCy is a must. Breaks the "Netlify only" spirit. |
 | D | Rewrite NLP in JS (compromise, wink-nlp) in Functions | ❌ no NLTK or spaCy | ✅ | Live | **Rejected.** Fails the NLTK + spaCy requirement. |
 | E | Python in Netlify Functions | — | — | — | **Not possible** |
@@ -75,7 +75,7 @@ GitHub repo (main) ──push──► Netlify build (Ubuntu 24.04)
                               │
                               ▼
                        Browser: fetch('data/*.json') → charts (Chart.js / Vega-Lite / D3), filters, tables
-                                [optional] Pyodide + nltk → live tokens/FreqDist/collocations/VADER on pasted text
+                                [optional] Pyodide + nltk → live skill matching/FreqDist/collocations on pasted job-description text (no VADER, no URL fetching)
 ```
 
 ### 4.3.1 Suggested Repo Layout

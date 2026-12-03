@@ -17,7 +17,7 @@ Source: NLTK HOWTO "Sample usage for collocations", https://www.nltk.org/howto/c
 - `window_size=N` allows the words to be up to N apart ("spanning intervening words").
 - `finder.score_ngrams(measure)` returns all scored n-grams. `finder.nbest(measure, n)` returns the top n. `finder.above_score(measure, min)` returns those above a threshold.
 - `finder.ngram_fd` holds the raw n-gram frequencies.
-- Project note: `BigramCollocationFinder.from_documents(list_of_token_lists)` keeps bigrams from crossing review boundaries.
+- Project note: `BigramCollocationFinder.from_documents(list_of_token_lists)` keeps bigrams from crossing posting boundaries.
 
 ## Filtering candidates (essential)
 > "While these words are highly collocated, the expressions are also very infrequent. Therefore it is useful to apply filters, such as ignoring all bigrams which occur less than three times in the corpus."
@@ -49,4 +49,4 @@ spearman_correlation(ranks_from_sequence(list_a), ranks_from_sequence(list_b))  
 This is useful for the evaluation report (PMI vs. LLR agreement).
 
 ## Keyword analysis
-The HOWTO also uses `likelihood_ratio` to find words that are characteristic of one sub-corpus versus the whole. In this project, use it for words characteristic of **pros vs. cons**, or of one company versus all reviews.
+The HOWTO also uses `likelihood_ratio` to find words that are characteristic of one sub-corpus versus the whole. In this project, use it for words characteristic of one job-title family (for example titles containing "data" or "nurse") versus all postings.

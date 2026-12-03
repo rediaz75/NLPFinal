@@ -15,6 +15,6 @@ export NLTK_DATA=$PWD/nltk_data
 - `LookupError: Resource punkt_tab not found` means the env var or path is wrong, not a missing package on PyPI.
 
 ## Browser bundle
-- Zip only what the browser needs: `corpora/stopwords/english`, `sentiment/vader_lexicon.zip`, (`tokenizers/punkt_tab/english/` only if `word_tokenize` is used in the browser). Target < 1 MB.
+- Zip only what the browser needs: `corpora/stopwords/english` (the browser uses `RegexpTokenizer` + `MWETokenizer`, no punkt, no VADER). A few KB.
 - Ship as `site/py/nltk_data.zip`; in Pyodide: `pyodide.unpackArchive(buf, "zip", {extractDir: "/nltk_data"})`, then `nltk.data.path.insert(0, "/nltk_data")`.
 - Never call `nltk.download()` in the browser.

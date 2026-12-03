@@ -1,6 +1,6 @@
 ---
 name: spacy-pipelines
-description: "Load and run spaCy en_core_web_sm efficiently (nlp.pipe, select_pipes, batch_size), and extract entities, noun chunks, lemmas, dependency patterns, EntityRuler/PhraseMatcher matches and displaCy JSON. Use for any spaCy code in the build."
+description: "Load and run spaCy en_core_web_sm efficiently over job-posting descriptions (nlp.pipe, select_pipes, batch_size), and extract entities, SKILL matches (EntityRuler/PhraseMatcher), noun chunks, lemmas, experience-with-X dependency patterns and displaCy JSON. Use for any spaCy code in the build."
 ---
 # spaCy Pipelines
 
@@ -14,9 +14,10 @@ for doc in nlp.pipe(texts, batch_size=256): # never nlp() in a loop
     chunks = [c for c in doc.noun_chunks]
 ```
 - Disable what a pass does not need: `with nlp.select_pipes(disable=["ner"]):` for chunks only.
-- Truncate each review to 2,000 chars. Process a 5,000-review sub-sample (time budget: see build-performance).
-- Clean noun chunks: drop leading DET/PRON, lemmatize, lowercase; drop chunks that are only pronouns ("they", "you").
-- Aspects: `amod` (adj → noun: "good benefits") and `acomp` with `nsubj` ("management is poor").
-- EntityRuler `before="ner"` for custom `TOPIC` labels (patterns in `pipeline/patterns/topics.jsonl`).
+- Truncate each description to 5,000 chars. Start with a 2,000-posting sub-sample; raise only if build timings allow (see build-performance).
+- EntityRuler `before="ner"` with `SKILL` patterns from `pipeline/patterns/skills.jsonl` (LOWER, or ORTH for `R`/`Go`/`C`), so "Python"/"AWS" become SKILL, not ORG.
+- Clean noun chunks: drop leading DET/PRON and filler adjectives ("strong", "excellent", "proven"), lemmatize, lowercase.
+- Skills in context: {experience, proficiency, knowledge, familiarity, expertise} → `prep` (with/in/of) → `pobj` + `conjuncts`; tag required vs. preferred by sentence cues.
+- Filter `ORG` entities against the skill vocabulary; never output `PERSON`.
 - Output displaCy manual format (`{text, ents:[{start,end,label}]}`) for samples.json; character offsets.
 - **Never** import spaCy in `site/` code. It cannot run in Pyodide.

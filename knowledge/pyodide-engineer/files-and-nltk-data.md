@@ -20,10 +20,10 @@ await response.unpack_archive()
 ```
 
 ## Project recipe for NLTK data
-1. At build time, the Netlify build runs `python -m nltk.downloader -d build/nltk_data punkt_tab stopwords vader_lexicon`, then zips **only these** into `site/py/nltk_data.zip`, keeping the NLTK layout (`tokenizers/punkt_tab/...`, `corpora/stopwords/...`, `sentiment/vader_lexicon.zip`).
+1. At build time, the Netlify build runs `python -m nltk.downloader -d build/nltk_data punkt_tab stopwords vader_lexicon` (the build needs all three). It then zips **only `corpora/stopwords/english`** into `site/py/nltk_data.zip`, keeping the NLTK layout. The browser feature uses `RegexpTokenizer` + `MWETokenizer`, which need no data files, and it does not use VADER.
 2. In the worker: `pyodide.unpackArchive(buf, "zip", { extractDir: "/nltk_data" })`, then in Python `import nltk; nltk.data.path.insert(0, "/nltk_data")`.
-3. Also ship `site/py/nlp_core.py` and `site/py/domain_stopwords.txt`. Write them with `pyodide.FS.writeFile("/home/pyodide/nlp_core.py", text)` and import them.
-4. Size budget: keep the English stopwords and the punkt_tab English model only. Trim other languages from the zip if it is over about 1 MB.
+3. Also ship `site/py/nlp_core.py` and `site/py/domain_stopwords.txt`, and fetch `/data/skill_vocab.json`. Write them with `pyodide.FS.writeFile("/home/pyodide/nlp_core.py", text)` and import them.
+4. Size budget: keep the English stopwords only (a few KB).
 
 ## Node.js (for QA tests)
 `pyodide.mountNodeFS("my_package", "/path/to/my_package")` mounts a host folder. QA can use this with the `pyodide` npm package to test `nlp_core.py` under Pyodide in CI.

@@ -21,5 +21,5 @@ def test_has_title(page: Page):
 ## Project e2e tests (run against `netlify dev` locally or a Deploy Preview URL)
 1. Home loads. Each chart canvas has `role="img"` and a non-empty `aria-label`.
 2. Company table filters by typing.
-3. "Analyze your own review": fill "The pay is great but management is terrible." → click Analyze → expect a compound value and a label within 60 s (the first Pyodide load is slow; set a generous timeout).
+3. "Find Skills for Job Posting": fill "We need a data analyst with SQL, Python and Power BI experience and strong communication skills." → click Find skills → expect skill chips `sql`, `python`, `power bi` within 60 s (the first Pyodide load is slow; set a generous timeout).
 4. Run with `--trace off` by default. Use traces only when debugging a failure.

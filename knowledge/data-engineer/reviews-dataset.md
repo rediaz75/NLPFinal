@@ -1,4 +1,6 @@
-# Primary Corpus: Glassdoor Employee Reviews
+# Secondary Corpus: Glassdoor Employee Reviews (Sentiment Only)
+
+Role: these reviews feed **VADER sentiment per company** only. The skills, words, phrases, entities, companies, locations and titles views come from the job postings ([postings-dataset.md](postings-dataset.md)). Join reviews to postings on a normalized company name (lowercase; strip inc/llc/ltd/plc, punctuation). Expect only a partial overlap: Glassdoor is UK-heavy and LinkedIn is US-heavy.
 
 Sources:
 - Hugging Face dataset card and viewer metadata: https://hf.co/datasets/sohaibmalik/glassdoor_reviews
@@ -14,11 +16,11 @@ Sources:
 ## Schema (18 columns)
 | Column | Type | Use |
 |--------|------|-----|
-| `firm` | string | **Companies** view (normalize names) |
+| `firm` | string | Join key to postings `company_name` (normalize) |
 | `date_review` | string | Optional time filter |
-| `job_title` | string | **Job titles** view |
+| `job_title` | string | Not used |
 | `current` | string | Current vs. former employee |
-| `location` | string | **Locations** view |
+| `location` | string | Not used |
 | `overall_rating` | int64 (1–5) | **Ground truth** to evaluate VADER |
 | `work_life_balance`, `culture_values`, `diversity_inclusion`, `career_opp`, `comp_benefits`, `senior_mgmt` | float64 | Sub-ratings (many nulls) |
 | `recommend`, `ceo_approv`, `outlook` | string | Categorical opinions |
@@ -27,8 +29,7 @@ Sources:
 | `cons` | string | **Text**: negatives |
 
 ## Sampling rules
-- Columns to read: `firm, job_title, location, overall_rating, headline, pros, cons, date_review`.
-- Drop rows where `pros` and `cons` are both empty. Strip whitespace. Drop exact duplicate texts.
-- Seeded sample: `df.sample(n=N, random_state=42)`. N = 20,000 by default (VADER is cheap; spaCy is the bottleneck, so spaCy can run on a 5,000 sub-sample).
-- Optionally stratify by firm, keeping the top ~50 firms by review count, so company views have enough reviews.
-- `job_title` and `location` are free text with variants ("Anonymous Employee", blank, "London, England, England"). Normalize them and bucket rare values as "Other".
+- Columns to read: `firm, overall_rating, headline, pros, cons`.
+- Keep reviews whose normalized `firm` matches a company in the postings sample first. Then top up with a random sample to 20,000 reviews (`random_state=42`) for the overall sentiment and evaluation numbers.
+- Drop rows where `pros` and `cons` are both empty. Drop exact duplicates.
+- Show per-company sentiment only when a company has at least 30 matched reviews.

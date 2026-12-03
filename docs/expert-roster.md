@@ -4,9 +4,9 @@
 
 1. **Everything runs on Netlify.** There are no outside servers, APIs or second hosts.
 2. **Architecture** (see [04-netlify-deployment.md](04-netlify-deployment.md), Options A + B):
-   - **Build time (Netlify build, Python):** NLTK **and** spaCy run over the **review dataset** (Glassdoor reviews, see [03-dataset.md](03-dataset.md)). Results are written as static JSON.
+   - **Build time (Netlify build, Python):** NLTK **and** spaCy run over **job postings** (LinkedIn, primary). VADER runs over **Glassdoor reviews** (secondary) for employer sentiment. See [03-dataset.md](03-dataset.md). Results are written as static JSON.
    - **Serve time (Netlify CDN):** a static HTML/JS site loads the JSON and draws the charts.
-   - **In the browser (Pyodide):** NLTK runs live for **"Analyze your own review"**. spaCy is not available in Pyodide, so spaCy results exist only for the precomputed dataset.
+   - **In the browser (Pyodide):** NLTK runs live for **"Find Skills for Job Posting"**: the user pastes a job description's text (no URLs), and NLTK matches skills and counts words and phrases. spaCy is not available in Pyodide, so spaCy results exist only for the precomputed dataset.
 3. Because of this, the roster covers only what a **static site**, a **Python build step** and **Pyodide** need. There are no backend, database or server-ops roles.
 
 ## The Roster (10 Agents)
@@ -17,9 +17,9 @@
 | 2 | **Meta Agent** | META | Designs and improves the agent team itself: writes and tunes each agent's prompt, tools and boundaries, checks how agents perform after each milestone, and updates this roster. |
 | 3 | **NLTK Expert Agent** | NLTK | Owns all NLTK work: tokenizing, stopwords (stock + domain), `FreqDist`, bigram/trigram collocations and VADER sentiment, in the build pipeline **and** the shared code that runs in Pyodide. |
 | 4 | **spaCy Expert Agent** | SPCY | Owns all spaCy work at build time: `en_core_web_sm`, `nlp.pipe` batching, NER (`ORG`/`GPE`/`LOC`), noun chunks, lemmas, dependency patterns and `PhraseMatcher`, all within the build time budget. |
-| 5 | **Data Engineer Agent** | DATA | Downloads the review dataset (HF Parquet), samples and cleans it, normalizes company/location/title fields, and owns the JSON output schemas that connect the pipeline to the front end. |
-| 6 | **Pyodide (In-Browser Python) Agent** | PYOD | Makes "Analyze your own review" work: loads Pyodide and nltk, ships the NLTK data files, runs the shared NLTK code in a Web Worker, and keeps the page responsive. |
-| 7 | **Front-End & Visualization Agent** | FE | Builds the static site (HTML/CSS/JS): charts for top words, collocations, companies, locations, job titles and sentiment, plus filters, the review input panel and accessibility. |
+| 5 | **Data Engineer Agent** | DATA | Downloads the job postings and review datasets (HF Parquet), builds the skill vocabulary, samples and cleans it, normalizes company/location/title fields, and owns the JSON output schemas that connect the pipeline to the front end. |
+| 6 | **Pyodide (In-Browser Python) Agent** | PYOD | Makes "Find Skills for Job Posting" work: loads Pyodide and nltk, ships the NLTK data files, runs the shared NLTK code in a Web Worker, and keeps the page responsive. |
+| 7 | **Front-End & Visualization Agent** | FE | Builds the static site (HTML/CSS/JS): charts for top skills, top words, collocations, companies, locations, job titles and employer sentiment, plus filters, NLTK/spaCy labels on every panel, the "Find Skills for Job Posting" paste box, a Resources page and accessibility. |
 | 8 | **Netlify Build & Deploy Agent** | NETL | Owns `netlify.toml`, `requirements.txt`, the Python version, NLTK data download, build caching, the publish folder, headers and deploy previews, and keeps the build fast and green. |
 | 9 | **QA & NLP Evaluation Agent** | QA | Tests everything: pytest for the pipeline, schema checks on the JSON, Playwright browser tests on the deployed site, build-vs-browser NLTK consistency, and NLP quality metrics such as VADER vs. star rating. |
 | 10 | **Documentation & Report Agent** | DOCS | Writes the README, dataset attribution, the "how NLTK and spaCy are used" explanation, the platform-constraints section and the final project report from the team's outputs and metrics. |
@@ -32,7 +32,7 @@
 | Database administrator | All data is static JSON on the CDN. |
 | Cloud/DevOps for servers or containers | Netlify handles hosting. Build config is covered by NETL. |
 | ML model trainer | We use pretrained `en_core_web_sm` and the VADER lexicon. Nothing is trained. |
-| Security/auth engineer | No logins and no user data stored. User reviews pasted in the browser never leave the browser. |
+| Security/auth engineer | No logins and no user data stored. Job descriptions pasted in the browser never leave the browser. |
 
 ## Skills Matrix: Who Shares Each Skill
 
@@ -60,7 +60,7 @@
 | S18 | Build performance budgeting (sample size, disabled pipes, caching, target under 5 min) | ◐ | | ◐ | ✅ | ✅ | | | ✅ | | | SPCY, DATA, NETL (+ORCH, NLTK) |
 | S19 | Automated testing: pytest (pipeline units, JSON schema validation) | | | ◐ | ◐ | ◐ | | | | ✅ | | QA (+NLTK, SPCY, DATA) |
 | S20 | Browser end-to-end testing: Playwright against deploy previews, including the Pyodide panel | | | | | | ◐ | ◐ | | ✅ | | QA (+PYOD, FE) |
-| S21 | NLP evaluation: VADER vs. `overall_rating` correlation, NER spot-check precision, collocation sanity review | | | ✅ | ✅ | | | | | ✅ | ◐ | NLTK, SPCY, QA (+DOCS) |
+| S21 | NLP evaluation: skill-extraction precision/recall, VADER vs. `overall_rating` correlation (reviews), NER spot-check precision, collocation sanity review | | | ✅ | ✅ | | | | | ✅ | ◐ | NLTK, SPCY, QA (+DOCS) |
 | S22 | Git/GitHub workflow: branches, commits, pushes to `main`, which triggers Netlify | ✅ | ◐ | | | | | | ✅ | ◐ | ◐ | ORCH, NETL (+META, QA, DOCS) |
 | S23 | Planning and task breakdown, dependency ordering, handoffs, milestone acceptance criteria | ✅ | ✅ | | | | | | | | | ORCH, META |
 | S24 | Agent design: role prompts, tool permissions, scope boundaries, performance review of agents | ◐ | ✅ | | | | | | | | | META (+ORCH) |
@@ -100,9 +100,9 @@ Skills held by three or more agents are where integration bugs tend to happen. E
 |-------|------|--------------|---------------|
 | 0. Team setup | META | ORCH | Each agent has a prompt, tools and scope that match this roster |
 | 1. Design | ORCH | DATA, NLTK, SPCY, FE, PYOD, NETL | JSON schemas frozen; wireframe of the pages; repo layout agreed |
-| 2. Data | DATA | NETL | Sampled, cleaned reviews load from HF Parquet in the build in under 1 minute |
+| 2. Data | DATA | NETL | Sampled, cleaned postings and reviews load from HF Parquet in the build in under 2 minutes |
 | 3. NLP pipeline | NLTK + SPCY | DATA | `build_data.py` writes every JSON file in the contract, locally in under 5 minutes |
-| 4. Front end | FE | PYOD | Static pages render all charts from the JSON. "Analyze your own review" returns tokens, top words, collocations and VADER scores in the browser. |
+| 4. Front end | FE | PYOD | Static pages render all charts from the JSON. "Find Skills for Job Posting" returns skills found, top words and collocations for pasted text in the browser. |
 | 5. Netlify | NETL | ORCH | Push to `main` → green Netlify build → live URL. Deploy previews work. |
 | 6. Test & evaluate | QA | NLTK, SPCY, PYOD, FE | pytest and Playwright pass; build/browser NLTK output matches on fixtures; evaluation metrics recorded |
 | 7. Document | DOCS | all | README, attribution and final report with metrics and the platform-constraints explanation |

@@ -9,6 +9,7 @@ Read first: every file in `../../../knowledge/netlify-engineer/`.
 ```toml
 [build]
   command = "python -m nltk.downloader -d nltk_data punkt_tab stopwords vader_lexicon && python pipeline/build_data.py --out site/data"
+  # deploy previews: [context.deploy-preview] command with a smaller --sample
   publish = "site"
 [build.environment]
   PYTHON_VERSION = "3.12"

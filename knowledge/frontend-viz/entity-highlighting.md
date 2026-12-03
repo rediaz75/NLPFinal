@@ -14,8 +14,8 @@ The build (spacy-expert) writes `samples.json` in displaCy's manual format:
 
 ## Client-side rendering recipe (no library needed)
 1. Sort `ents` by `start`. Walk the text and emit plain text nodes and `<mark class="ent ent-ORG" data-label="ORG">…</mark>` for each entity.
-2. Build DOM nodes with `textContent`, never `innerHTML` with review text (XSS safety: reviews are user-generated content).
-3. Add a legend for the labels shown (`ORG`, `GPE`, `LOC`, custom `TOPIC`).
+2. Build DOM nodes with `textContent`, never `innerHTML` with posting text (XSS safety: postings and pasted text are untrusted content).
+3. Add a legend for the labels shown (`ORG`, `GPE`, `LOC`, custom `SKILL`).
 4. Alternative: the build can write displaCy's pre-rendered HTML (`displacy.render(..., style="ent", page=False)`). Only insert it if spacy-expert confirms the text was HTML-escaped.
 
-Live reviews typed by the user get **no spaCy entities** (spaCy cannot run in the browser). Say so in the UI: "Entity highlighting is shown for dataset samples; your own review is analyzed with NLTK in your browser."
+Job descriptions pasted by the user get **no spaCy entities** (spaCy cannot run in the browser). Say so in the UI: "Entity highlighting is shown for dataset samples; your pasted posting is analyzed with NLTK in your browser."

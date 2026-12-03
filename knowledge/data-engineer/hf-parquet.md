@@ -16,9 +16,9 @@ Source: https://huggingface.co/docs/dataset-viewer/parquet
 - Hub API: `https://huggingface.co/api/datasets/<owner>/<name>/parquet` returns URLs per subset and split.
 - Shard URL pattern: `https://huggingface.co/datasets/<owner>/<name>/resolve/refs%2Fconvert%2Fparquet/<config>/<split>/0000.parquet`.
 - "Big datasets are partitioned into Parquet files (shards) of about 500MB each."
-- Parquet can be partial for datasets over 5 GB (split dir prefixed `partial-`). Ours is 135 MB, so it is complete.
+- Parquet can be partial for datasets over 5 GB (split dir prefixed `partial-`). Ours are 239.6 MB (postings, 2 shards) and 135.2 MB (reviews, 1 file), so both are complete.
 
 ## Build-time notes
 - Public datasets need no token. Our build sends **no credentials**.
-- Download once per build into `$NETLIFY_CACHE_DIR` (or `build/cache/`), and skip the download if the file exists and its size matches.
-- Fallback: a committed small sample (`data/sample_reviews.parquet`, about 2,000 rows) so the build works if Hugging Face is unreachable.
+- Download each file once per build into `$NETLIFY_CACHE_DIR` (or `build/cache/`), and skip the download if the file exists and its size matches.
+- Fallback: a committed small sample (`data/sample_postings.parquet` and `data/sample_reviews.parquet`, about 1,000–2,000 rows each) so the build works if Hugging Face is unreachable.

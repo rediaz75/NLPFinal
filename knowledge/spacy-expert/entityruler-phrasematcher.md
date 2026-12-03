@@ -36,5 +36,7 @@ doc = nlp("MyCorp Inc. is a company in the U.S.")
 - Save/load: `ruler.to_disk("./patterns.jsonl")`, `nlp.add_pipe("entity_ruler").from_disk("./patterns.jsonl")` (JSONL, one pattern per line).
 
 ## Project plan
-- `pipeline/patterns/firms.jsonl`: every `firm` value in the sample as an `ORG` phrase pattern with a normalized `id`. This improves ORG recall on firm names that `en_core_web_sm` misses.
-- `pipeline/patterns/topics.jsonl`: custom `TOPIC`/`SKILL` labels for workplace aspects, so displaCy can show them next to ORG/GPE.
+- `pipeline/patterns/skills.jsonl`: built from `pipeline/patterns/skills.txt` (see knowledge/data-engineer/skill-vocabulary.md). Every skill becomes a `SKILL` phrase pattern: `{"label": "SKILL", "pattern": "power bi"}` matched on `LOWER`, or on `ORTH` for case-sensitive short skills (`R`, `Go`, `C`). Add the EntityRuler `before="ner"` so `SKILL` wins over a wrong `ORG` on "Python"/"AWS".
+- `pipeline/patterns/companies.jsonl`: every `company_name` in the sample as an `ORG` pattern with a normalized `id`. This improves ORG recall.
+- Optional `JOB_TITLE` patterns (docs/02-spacy.md §2.2): `[{"LOWER": {"IN": ["senior","junior","lead"]}, "OP": "?"}, {"POS": "PROPN", "OP": "*"}, {"LOWER": {"IN": ["engineer","analyst","manager","developer","scientist","nurse","designer"]}}]`.
+- displaCy colors: give `SKILL` (and `JOB_TITLE`) a color in `options["colors"]`.

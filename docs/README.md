@@ -22,7 +22,12 @@ This folder holds the research behind our NLP final project. It is written as co
 
 The agents themselves are in [`../.claude/agents/`](../.claude/agents/), their skills are in [`../.claude/skills/`](../.claude/skills/), and their reference notes are in [`../knowledge/`](../knowledge/). For how the team works, see [`../CLAUDE.md`](../CLAUDE.md).
 
-> **Update:** the user later chose the **Glassdoor reviews** dataset as the primary corpus, with everything running on Netlify. Where this folder disagrees with [`../CLAUDE.md`](../CLAUDE.md), `CLAUDE.md` wins.
+> **Final decisions:**
+> - Job postings are the primary corpus, and Glassdoor reviews are used only for employer sentiment.
+> - Everything runs on Netlify.
+> - The live browser feature is **"Find Skills for Job Posting"**: paste a job description's text, and NLTK finds the skills.
+>
+> Where this folder disagrees with [`../CLAUDE.md`](../CLAUDE.md), `CLAUDE.md` wins.
 
 ## Decisions at a glance
 
@@ -31,12 +36,12 @@ The agents themselves are in [`../.claude/agents/`](../.claude/agents/), their s
    - **spaCy** handles linguistic structure: NER for `ORG`/`GPE`/`LOC`, noun chunks as candidate skill phrases, lemmas for normalizing words, dependency parses for patterns such as "experience **with** X", and `PhraseMatcher` against a skills list.
 2. **Dataset.**
    - Main corpus: **LinkedIn Job Postings 2023–2024**. It has about 124k postings with `title`, `company_name`, `location` and `description`. The Kaggle original is licensed CC BY-SA 4.0. A copy that needs no login is on Hugging Face as `datastax/linkedin_job_listings`, in Parquet format.
-   - Optional sentiment corpus: **Glassdoor reviews**, on Hugging Face as `sohaibmalik/glassdoor_reviews`. It has about 839k rows with `firm`, `pros`, `cons`, `headline` and ratings.
+   - Secondary corpus, for employer sentiment only: **Glassdoor reviews**, on Hugging Face as `sohaibmalik/glassdoor_reviews`. It has about 839k rows with `firm`, `pros`, `cons`, `headline` and ratings.
 3. **Deployment architecture.**
    - **Netlify Functions do not run Python.** They support TypeScript/JavaScript, plus Go through a Lambda-compatibility mode that is deprecated.
    - **Pyodide has NLTK but not spaCy.**
    - The Netlify **build** does run Python with `pip install -r requirements.txt`.
-   - So the recommended design is: **run the full NLTK + spaCy pipeline at build time, write static JSON, and serve a static front end (HTML/JS) from Netlify's CDN.** An optional in-browser "paste a posting" feature can run NLTK in Pyodide.
+   - So the recommended design is: **run the full NLTK + spaCy pipeline at build time, write static JSON, and serve a static front end (HTML/JS) from Netlify's CDN.** The in-browser **"Find Skills for Job Posting"** feature runs NLTK in Pyodide on a pasted job description.
    - Details and fallbacks are in [04-netlify-deployment.md](04-netlify-deployment.md).
 
 ## Research date
