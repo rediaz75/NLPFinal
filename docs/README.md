@@ -18,6 +18,11 @@ This folder holds the research behind our NLP final project. It is written as co
 | 3 | [03-dataset.md](03-dataset.md) | Free, public datasets: job postings (main corpus) and company reviews (for VADER) |
 | 4 | [04-netlify-deployment.md](04-netlify-deployment.md) | What Netlify can and cannot run (build-time Python, Functions languages, Pyodide), plus the recommended architecture |
 | 5 | [expert-roster.md](expert-roster.md) | The 10 expert agents (orchestrator, meta, NLTK, spaCy, …), their job descriptions and a shared-skills matrix |
+| 6 | [agent-brains.md](agent-brains.md) | Each agent's name, model, personality, preloaded skills and knowledge folder |
+
+The agents themselves are in [`../.claude/agents/`](../.claude/agents/), their skills are in [`../.claude/skills/`](../.claude/skills/), and their reference notes are in [`../knowledge/`](../knowledge/). For how the team works, see [`../CLAUDE.md`](../CLAUDE.md).
+
+> **Update:** the user later chose the **Glassdoor reviews** dataset as the primary corpus, with everything running on Netlify. Where this folder disagrees with [`../CLAUDE.md`](../CLAUDE.md), `CLAUDE.md` wins.
 
 ## Decisions at a glance
 
