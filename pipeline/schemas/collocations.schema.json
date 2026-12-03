@@ -1,0 +1,184 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "nltk"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "min_freq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bigrams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phrase": {
+            "type": "string"
+          },
+          "freq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "llr": {
+            "type": "number"
+          },
+          "pmi": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "phrase",
+          "freq",
+          "llr",
+          "pmi"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "trigrams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phrase": {
+            "type": "string"
+          },
+          "freq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "llr": {
+            "type": "number"
+          },
+          "pmi": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "phrase",
+          "freq",
+          "llr",
+          "pmi"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "bigrams_by_pmi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phrase": {
+            "type": "string"
+          },
+          "freq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "llr": {
+            "type": "number"
+          },
+          "pmi": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "phrase",
+          "freq",
+          "llr",
+          "pmi"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "trigrams_by_pmi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phrase": {
+            "type": "string"
+          },
+          "freq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "llr": {
+            "type": "number"
+          },
+          "pmi": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "phrase",
+          "freq",
+          "llr",
+          "pmi"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "bigrams_candidates": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "trigrams_candidates": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ranking": {
+      "type": "object",
+      "properties": {
+        "bigrams": {
+          "enum": [
+            "llr",
+            "freq"
+          ]
+        },
+        "trigrams": {
+          "enum": [
+            "llr",
+            "freq"
+          ]
+        }
+      },
+      "required": [
+        "bigrams",
+        "trigrams"
+      ],
+      "additionalProperties": false
+    },
+    "ranking_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "library",
+    "n_postings",
+    "min_freq",
+    "bigrams",
+    "trigrams",
+    "bigrams_by_pmi",
+    "trigrams_by_pmi",
+    "bigrams_candidates",
+    "trigrams_candidates",
+    "ranking"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "collocations.json"
+}

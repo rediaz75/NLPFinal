@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "spacy+nltk"
+    },
+    "method": {
+      "type": "string"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phrase": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "postings": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "phrase",
+          "count",
+          "postings"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "library",
+    "method",
+    "n_postings",
+    "chunks"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "noun_chunks.json"
+}

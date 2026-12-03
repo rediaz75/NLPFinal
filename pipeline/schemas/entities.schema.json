@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "spacy"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ORG": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "text",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "GPE": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "text",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "LOC": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "text",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "org_matches_company_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "org_matches_company_n": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "job_title_match_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "library",
+    "n_postings",
+    "ORG",
+    "GPE",
+    "LOC",
+    "org_matches_company_rate",
+    "org_matches_company_n",
+    "job_title_match_rate",
+    "note"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "entities.json"
+}

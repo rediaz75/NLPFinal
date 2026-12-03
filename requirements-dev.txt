@@ -1,0 +1,5 @@
+# Local tests only (not installed on Netlify).
+-r requirements.txt
+pytest==9.0.3
+pytest-playwright==0.7.2
+ruff==0.15.1

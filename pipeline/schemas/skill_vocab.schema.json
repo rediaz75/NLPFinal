@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "none"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "library",
+    "size",
+    "skills"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skill_vocab.json"
+}

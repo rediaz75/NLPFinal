@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "nltk"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "method": {
+      "type": "string"
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string"
+          },
+          "postings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "top_skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0,
+            "maxItems": 10
+          },
+          "review_sentiment": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "mean_compound": {
+                    "type": "number"
+                  },
+                  "n": {
+                    "type": "integer",
+                    "minimum": 30
+                  }
+                },
+                "required": [
+                  "mean_compound",
+                  "n"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "company",
+          "postings",
+          "top_skills",
+          "review_sentiment"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "library",
+    "n_postings",
+    "method",
+    "companies"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "companies.json"
+}

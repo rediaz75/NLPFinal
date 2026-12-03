@@ -1,0 +1,172 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "nltk"
+    },
+    "method": {
+      "type": "string"
+    },
+    "overall": {
+      "type": "object",
+      "properties": {
+        "mean_compound": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "pos_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "neg_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mean_compound",
+        "pos_share",
+        "neg_share",
+        "n"
+      ],
+      "additionalProperties": false
+    },
+    "by_field": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "number"
+        },
+        "pros": {
+          "type": "number"
+        },
+        "cons": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "headline",
+        "pros",
+        "cons"
+      ],
+      "additionalProperties": false
+    },
+    "by_rating": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "mean_compound": {
+            "type": "number"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "rating",
+          "mean_compound",
+          "n"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 5
+    },
+    "by_company": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string"
+          },
+          "mean_compound": {
+            "type": "number"
+          },
+          "pos_share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "neg_share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 30
+          }
+        },
+        "required": [
+          "company",
+          "mean_compound",
+          "pos_share",
+          "neg_share",
+          "n"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "min_reviews": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "join": {
+      "type": "object",
+      "properties": {
+        "posting_companies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "companies_with_reviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "companies_with_min_reviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "matched_reviews": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "posting_companies",
+        "companies_with_reviews",
+        "companies_with_min_reviews",
+        "matched_reviews"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "library",
+    "method",
+    "overall",
+    "by_field",
+    "by_rating",
+    "by_company",
+    "min_reviews",
+    "join"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sentiment.json"
+}

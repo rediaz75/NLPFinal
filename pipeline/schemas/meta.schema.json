@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "none"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "app": {
+      "type": "string"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "mirror_url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "rows_used": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "fallback": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "role",
+          "url",
+          "mirror_url",
+          "license",
+          "license_url",
+          "attribution",
+          "rows_used",
+          "fallback"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3
+    },
+    "derived_data_license": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "samples": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "built_at": {
+      "type": "string"
+    },
+    "versions": {
+      "type": "object",
+      "properties": {
+        "python": {
+          "type": "string"
+        },
+        "nltk": {
+          "const": "3.9.4"
+        },
+        "spacy": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "pyodide": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "python",
+        "nltk",
+        "spacy",
+        "model",
+        "pyodide"
+      ],
+      "additionalProperties": false
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "skill_vocab_size": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "library",
+    "schema_version",
+    "app",
+    "datasets",
+    "derived_data_license",
+    "seed",
+    "samples",
+    "counts",
+    "built_at",
+    "versions",
+    "timings",
+    "skill_vocab_size"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "meta.json"
+}

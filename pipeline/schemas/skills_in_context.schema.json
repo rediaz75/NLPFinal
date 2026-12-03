@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "spacy"
+    },
+    "method": {
+      "type": "string"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "required": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "preferred": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "in_vocab": {
+            "type": "boolean"
+          },
+          "example": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill",
+          "count",
+          "required",
+          "preferred",
+          "in_vocab",
+          "example"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "library",
+    "method",
+    "n_postings",
+    "skills"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skills_in_context.json"
+}

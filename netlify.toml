@@ -1,0 +1,40 @@
+# Netlify: static site + Python build step. No Functions (Python is not a Functions
+# language, and the app needs none). Docs:
+# https://docs.netlify.com/build/configure-builds/file-based-configuration/
+# https://docs.netlify.com/build/configure-builds/available-software-at-build-time/
+
+[build]
+  # 1) NLTK data for the build (punkt_tab, stopwords, VADER lexicon)
+  # 2) NLTK + spaCy over 10,000 / 2,000 job postings, VADER over 20,000 reviews -> site/data/*.json
+  # Parquet downloads are cached in $NETLIFY_CACHE_DIR/hf-parquet (build/cache locally).
+  command = "python -m nltk.downloader -d nltk_data punkt_tab stopwords vader_lexicon && python pipeline/build_data.py --out site/data"
+  publish = "site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+  NLTK_DATA = "/opt/build/repo/nltk_data"
+
+# Deploy Previews (pull requests): smaller sample, faster build.
+[context.deploy-preview]
+  command = "python -m nltk.downloader -d nltk_data punkt_tab stopwords vader_lexicon && python pipeline/build_data.py --sample 2000 --spacy-sample 400 --reviews 5000 --out site/data"
+
+[context.branch-deploy]
+  command = "python -m nltk.downloader -d nltk_data punkt_tab stopwords vader_lexicon && python pipeline/build_data.py --sample 2000 --spacy-sample 400 --reviews 5000 --out site/data"
+
+# The JSON changes on every deploy: short cache.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/py/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

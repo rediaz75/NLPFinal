@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "spacy"
+    },
+    "format": {
+      "type": "string"
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "company": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1600
+          },
+          "ents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "label": {
+                  "enum": [
+                    "ORG",
+                    "GPE",
+                    "LOC",
+                    "SKILL"
+                  ]
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "job_id",
+          "title",
+          "company",
+          "text",
+          "ents"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 30
+    }
+  },
+  "required": [
+    "library",
+    "format",
+    "samples"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "samples.json"
+}

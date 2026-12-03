@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "spacy+nltk"
+    },
+    "method": {
+      "type": "string"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string"
+          },
+          "postings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "skill",
+          "postings",
+          "share"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "library",
+    "method",
+    "n_postings",
+    "skills"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "skills.json"
+}

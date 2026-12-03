@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "none"
+    },
+    "labels_note": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skills": {
+      "type": "object"
+    },
+    "ner": {
+      "type": "object"
+    },
+    "vader": {
+      "type": "object"
+    },
+    "collocations": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "library",
+    "labels_note",
+    "seed",
+    "skills",
+    "ner",
+    "vader",
+    "collocations"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eval.json"
+}

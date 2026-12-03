@@ -1,0 +1,9 @@
+# Installed automatically by Netlify (pip install -r requirements.txt) on PYTHON_VERSION 3.12.
+# nltk must match the version shipped in Pyodide 314.0.8 (build <-> browser parity).
+nltk==3.9.4
+spacy==3.8.18
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+pandas==3.1.2
+pyarrow==26.0.1
+jsonschema==4.26.0
+scipy==1.18.1

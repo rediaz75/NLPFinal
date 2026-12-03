@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "library": {
+      "const": "nltk"
+    },
+    "n_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "min_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "other_postings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "titles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "postings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "top_skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0,
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "title",
+          "postings",
+          "top_skills"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 200
+    }
+  },
+  "required": [
+    "library",
+    "n_postings",
+    "min_postings",
+    "other_postings",
+    "titles"
+  ],
+  "additionalProperties": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "titles.json"
+}
