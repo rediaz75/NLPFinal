@@ -7,6 +7,7 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 
 const BASE = new URL("./", import.meta.url); // site root, works on any deploy path
+const MAX_CHARS = 20000; // same limit as the textarea; a script cannot bypass it here
 
 function status(message) {
   self.postMessage({ type: "status", message });
@@ -46,16 +47,26 @@ const ready = (async () => {
 })();
 ready.catch(() => {}); // errors are reported per request below
 
+const message = (err) => String(err && err.message ? err.message : err);
+
 self.onmessage = async (event) => {
   const { id, text } = event.data;
+  let py;
   try {
-    const py = await ready;
+    py = await ready;
+  } catch (err) {
+    // Loading failed (for example the CDN was unreachable): the page starts a new worker.
+    self.postMessage({ type: "result", id, error: message(err), initError: true });
+    return;
+  }
+  try {
     // Pass user text through globals, never by string interpolation into Python.
-    py.globals.set("TEXT", String(text));
+    py.globals.set("TEXT", String(text).slice(0, MAX_CHARS));
     const result = await py.runPythonAsync("json.dumps(nlp_core.analyze(TEXT, VOCAB))");
-    py.globals.delete("TEXT");
     self.postMessage({ type: "result", id, result });
   } catch (err) {
-    self.postMessage({ type: "result", id, error: String(err && err.message ? err.message : err) });
+    self.postMessage({ type: "result", id, error: message(err) });
+  } finally {
+    if (py.globals.has("TEXT")) py.globals.delete("TEXT");
   }
 };

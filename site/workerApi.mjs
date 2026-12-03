@@ -2,10 +2,27 @@
 // https://pyodide.org/en/stable/usage/webworker.html, workerApi.mjs).
 // The worker is created lazily on first use, so Pyodide (several MB) only
 // downloads when a visitor actually uses "Find Skills for Job Posting".
+const FIRST_RUN_TIMEOUT_MS = 120_000; // first run downloads Python + NLTK
+const LATER_RUN_TIMEOUT_MS = 30_000;
+
 let worker = null;
+let warm = false; // true after one successful run
 let nextId = 0;
+let lastStatus = "";
 const pending = new Map();
 const statusListeners = new Set();
+
+function settle(id, value) {
+  const entry = pending.get(id);
+  if (!entry) return;
+  clearTimeout(entry.timer);
+  pending.delete(id);
+  entry.resolve(value);
+}
+
+function failAll(message) {
+  [...pending.keys()].forEach((id) => settle(id, { error: message, initError: true }));
+}
 
 function getWorker() {
   if (!worker) {
@@ -13,27 +30,35 @@ function getWorker() {
     worker.onmessage = (event) => {
       const msg = event.data;
       if (msg.type === "status") {
+        lastStatus = msg.message;
         statusListeners.forEach((fn) => fn(msg.message));
         return;
       }
-      const entry = pending.get(msg.id);
-      if (!entry) return;
-      pending.delete(msg.id);
-      if (msg.error) entry.resolve({ error: msg.error });
-      else entry.resolve({ result: JSON.parse(msg.result) });
+      if (msg.error) {
+        if (msg.initError) reset();
+        settle(msg.id, { error: msg.error, initError: Boolean(msg.initError) });
+        return;
+      }
+      try {
+        warm = true;
+        settle(msg.id, { result: JSON.parse(msg.result) });
+      } catch (err) {
+        settle(msg.id, { error: `Unreadable result: ${err.message}` });
+      }
     };
     worker.onerror = (event) => {
       const message = event.message || "The Python worker failed to start.";
-      pending.forEach((entry) => entry.resolve({ error: message }));
-      pending.clear();
-      worker = null;
+      reset();
+      failAll(message);
     };
   }
   return worker;
 }
 
+// Listeners also get the latest status at once, so a load started on focus is not missed.
 export function onStatus(fn) {
   statusListeners.add(fn);
+  if (lastStatus) fn(lastStatus);
   return () => statusListeners.delete(fn);
 }
 
@@ -44,15 +69,20 @@ export function warmUp() {
 export function asyncRun(text) {
   const id = ++nextId;
   return new Promise((resolve) => {
-    pending.set(id, { resolve });
+    const ms = warm ? LATER_RUN_TIMEOUT_MS : FIRST_RUN_TIMEOUT_MS;
+    const timer = setTimeout(() => {
+      reset();
+      settle(id, { error: `No answer after ${ms / 1000} s. Check your connection`, initError: true });
+    }, ms);
+    pending.set(id, { resolve, timer });
     getWorker().postMessage({ id, text });
   });
 }
 
-// After an error (for example the CDN was unreachable), start over with a fresh worker.
+// After a loading error or a timeout, start over with a fresh worker next time.
 export function reset() {
   if (worker) worker.terminate();
   worker = null;
-  pending.forEach((entry) => entry.resolve({ error: "Reset" }));
-  pending.clear();
+  warm = false;
+  lastStatus = "";
 }

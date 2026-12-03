@@ -1,7 +1,7 @@
 // Job Posting Skills Finder: static front end. Reads only site/data/*.json
 // (contract: knowledge/data-engineer/json-contract.md). All dataset and pasted
 // text is rendered with textContent, never innerHTML.
-import { asyncRun, onStatus, reset, warmUp } from "./workerApi.mjs";
+import { asyncRun, onStatus, warmUp } from "./workerApi.mjs";
 
 const LIB = {
   nltk: { label: "NLTK", cls: "badge-nltk" },
@@ -462,7 +462,8 @@ function wireFind() {
       statusBox.textContent = "Paste a job description first.";
       return;
     }
-    if (/^https?:\/\//i.test(value) || /^www\./i.test(value)) {
+    const looksLikeLink = /^https?:\/\//i.test(value) || /^www\./i.test(value) || (!/\s/.test(value) && /\.[a-z]{2,}\//i.test(value));
+    if (looksLikeLink) {
       statusBox.textContent = "Links can't be read. Open the posting, copy the description text and paste it here.";
       return;
     }
@@ -474,7 +475,6 @@ function wireFind() {
     button.disabled = false;
     button.removeAttribute("aria-busy");
     if (error) {
-      reset();
       statusBox.className = "status error";
       statusBox.textContent = `Something went wrong: ${error}. Select Find skills to try again.`;
       return;
