@@ -1,0 +1,377 @@
+account management
+accounting
+accounts payable
+accounts receivable
+acls
+active directory
+acute care
+adobe creative cloud
+agile
+airflow
+airtable
+alteryx
+analytical skills
+angular
+angular.js
+ansible
+api
+artificial intelligence
+asana
+asp.net
+asp.net core
+atlassian
+attention to detail
+auditing
+autocad
+aws
+azure
+bash
+basic life support
+behavioral health
+bigquery
+bilingual
+bitbucket
+blazor
+bls
+blueprint reading
+bookkeeping
+budget management
+budgeting
+business development
+C
+c#
+c++
+cad
+carpentry
+case management
+cash handling
+cassandra
+cdl
+centos
+change management
+ci/cd
+clickup
+clinical research
+clojure
+cloud computing
+coaching
+cobol
+codecommit
+cognos
+cold calling
+collaboration
+communication
+compliance
+computer vision
+confluence
+content creation
+continuous improvement
+cooking
+copywriting
+cordova
+couchbase
+couchdb
+counseling
+cpr
+critical thinking
+crm
+crystal reports
+css
+curriculum development
+customer service
+customer support
+cybersecurity
+data analysis
+data engineering
+data entry
+data modeling
+data science
+data visualization
+data warehousing
+databricks
+datarobot
+dax
+db2
+debian
+decision making
+deep learning
+detail oriented
+devops
+digital marketing
+digitalocean
+django
+docker
+dplyr
+driver's license
+drupal
+due diligence
+dynamodb
+editing
+elasticsearch
+electrical
+electrical engineering
+electronic health records
+elixir
+employee relations
+epic
+erlang
+erp
+etl
+excel
+f#
+fastapi
+figma
+financial analysis
+financial modeling
+financial reporting
+firebase
+firestore
+first aid
+flask
+flutter
+food preparation
+food safety
+forecasting
+forklift
+fortran
+gaap
+gatsby
+gcp
+gdpr
+general ledger
+ggplot2
+git
+github
+gitlab
+gmp
+golang
+google analytics
+google chat
+google sheets
+graphic design
+graphql
+groovy
+hadoop
+haskell
+help desk
+heroku
+hipaa
+housekeeping
+html
+hubspot
+hugging face
+human resources
+hvac
+ibm cloud
+illustrator
+indesign
+infection control
+interpersonal skills
+inventory management
+itil
+iv therapy
+java
+javascript
+jenkins
+jira
+journal entries
+jquery
+jupyter
+kafka
+kanban
+keras
+kotlin
+kubernetes
+laravel
+lead generation
+leadership
+lean manufacturing
+linux
+logistics
+looker
+lua
+machine learning
+macos
+mariadb
+marketing
+matlab
+matplotlib
+medication administration
+mentoring
+merchandising
+microservices
+microsoft excel
+microsoft office
+microsoft outlook
+microsoft teams
+microsoft word
+microstrategy
+monday.com
+mongo
+mongodb
+ms access
+ms office
+multitasking
+mxnet
+mysql
+natural language processing
+negotiation
+neo4j
+network security
+networking
+next.js
+nltk
+no-sql
+node.js
+nosql
+npm
+numpy
+nursing
+nursing care
+objective-c
+ocaml
+onboarding
+opencv
+openstack
+oracle
+organizational skills
+osha
+pandas
+patient care
+patient education
+payroll
+perl
+phlebotomy
+photoshop
+php
+physical therapy
+play framework
+plotly
+plumbing
+point of sale
+postgresql
+power bi
+powerbi
+powerpoint
+powershell
+predictive modeling
+presentation skills
+preventative maintenance
+preventive maintenance
+problem solving
+process improvement
+procurement
+product management
+program management
+project management
+public speaking
+pulumi
+puppet
+purchasing
+pyspark
+python
+pytorch
+qlik
+quality assurance
+quality control
+quickbooks
+R
+react
+react.js
+recruiting
+redhat
+redis
+redshift
+regulatory compliance
+research
+rest api
+retail sales
+ringcentral
+risk management
+root cause analysis
+rshiny
+ruby on rails
+sales
+salesforce
+sap
+sas
+sass
+scala
+scheduling
+scikit-learn
+scrum
+seaborn
+security clearance
+selenium
+seo
+sharepoint
+six sigma
+smartsheet
+snowflake
+social media
+software development
+solidity
+solidworks
+spanish
+spark
+splunk
+spreadsheet
+spss
+sql
+sql server
+sqlite
+ssis
+ssrs
+stakeholder management
+standard operating procedures
+statistics
+strategic planning
+supply chain
+svelte
+svn
+symfony
+t-sql
+tableau
+talent acquisition
+tax preparation
+teaching
+teamwork
+technical support
+tensorflow
+terraform
+theano
+tidyr
+tidyverse
+time management
+training
+trello
+triage
+troubleshooting
+twilio
+typescript
+ubuntu
+ui design
+unix
+unreal
+ux design
+vb.net
+vba
+vendor management
+verbal communication
+video editing
+visio
+visual basic
+vital signs
+vmware
+vue
+vue.js
+webex
+welding
+workday
+workfront
+wound care
+wrike
+writing
+written communication
+wsl
+xamarin

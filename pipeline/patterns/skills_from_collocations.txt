@@ -1,0 +1,21 @@
+# Skills found in the top-300 NLTK LLR bigrams (10,000 postings, seed 42) that
+# were not yet in the vocabulary. Reviewed by an agent, NOT by a human: needs a
+# human spot-check. Benefits, EEO boilerplate, places, companies, degrees and
+# job titles from the same list were rejected.
+continuous improvement
+decision making
+infection control
+general ledger
+journal entries
+talent acquisition
+physical therapy
+due diligence
+acute care
+nursing care
+security clearance
+preventative maintenance
+electrical engineering
+standard operating procedures
+basic life support
+detail oriented
+ms office

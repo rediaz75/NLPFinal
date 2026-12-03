@@ -1,0 +1,181 @@
+# General (non-tech) skills added because LinkedIn postings cover all industries.
+# Hand-written list (agent-written, needs human spot-check). One skill per line.
+customer service
+customer support
+communication
+written communication
+verbal communication
+interpersonal skills
+organizational skills
+analytical skills
+problem solving
+critical thinking
+attention to detail
+time management
+teamwork
+collaboration
+leadership
+multitasking
+public speaking
+presentation skills
+negotiation
+project management
+program management
+product management
+change management
+stakeholder management
+vendor management
+account management
+inventory management
+risk management
+case management
+budgeting
+budget management
+forecasting
+strategic planning
+process improvement
+root cause analysis
+business development
+lead generation
+cold calling
+sales
+retail sales
+marketing
+digital marketing
+social media
+content creation
+copywriting
+seo
+google analytics
+hubspot
+salesforce
+crm
+erp
+workday
+microsoft office
+microsoft excel
+microsoft word
+microsoft outlook
+microsoft teams
+google sheets
+crystal reports
+data analysis
+data entry
+data visualization
+data modeling
+data engineering
+data science
+machine learning
+deep learning
+natural language processing
+computer vision
+artificial intelligence
+statistics
+predictive modeling
+etl
+data warehousing
+cloud computing
+cybersecurity
+network security
+networking
+active directory
+help desk
+technical support
+troubleshooting
+itil
+agile
+scrum
+kanban
+devops
+ci/cd
+rest api
+api
+microservices
+software development
+quality assurance
+quality control
+six sigma
+lean manufacturing
+autocad
+solidworks
+cad
+blueprint reading
+welding
+carpentry
+plumbing
+hvac
+electrical
+preventive maintenance
+forklift
+cdl
+supply chain
+logistics
+procurement
+purchasing
+accounting
+bookkeeping
+payroll
+quickbooks
+accounts payable
+accounts receivable
+financial analysis
+financial reporting
+financial modeling
+gaap
+auditing
+tax preparation
+compliance
+regulatory compliance
+osha
+gmp
+hipaa
+cash handling
+point of sale
+merchandising
+food safety
+food preparation
+cooking
+housekeeping
+patient care
+nursing
+patient education
+medication administration
+vital signs
+wound care
+triage
+phlebotomy
+iv therapy
+cpr
+bls
+acls
+first aid
+electronic health records
+epic
+clinical research
+behavioral health
+counseling
+teaching
+curriculum development
+training
+coaching
+mentoring
+recruiting
+onboarding
+human resources
+employee relations
+scheduling
+graphic design
+photoshop
+illustrator
+indesign
+adobe creative cloud
+figma
+ux design
+ui design
+video editing
+research
+writing
+editing
+spanish
+bilingual
+driver's license
