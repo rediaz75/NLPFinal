@@ -17,6 +17,7 @@ This folder holds the research behind our NLP final project. It is written as co
 | 2 | [02-spacy.md](02-spacy.md) | What spaCy does best here: named entities, noun chunks, lemmas, dependency parsing, PhraseMatcher |
 | 3 | [03-dataset.md](03-dataset.md) | Free, public datasets: job postings (main corpus) and company reviews (for VADER) |
 | 4 | [04-netlify-deployment.md](04-netlify-deployment.md) | What Netlify can and cannot run (build-time Python, Functions languages, Pyodide), plus the recommended architecture |
+| 5 | [expert-roster.md](expert-roster.md) | The 10 expert agents (orchestrator, meta, NLTK, spaCy, …), their job descriptions and a shared-skills matrix |
 
 ## Decisions at a glance
 
