@@ -30,6 +30,7 @@ __all__ = [
     "content_tokens",
     "load_stopwords",
     "match_skills",
+    "segments",
     "skill_key",
     "tokenize",
 ]
@@ -37,13 +38,14 @@ __all__ = [
 # ---------------------------------------------------------------------------
 # Cleaning (text-normalization skill): keep case and punctuation for spaCy.
 # ---------------------------------------------------------------------------
+_BLOCK_TAG = re.compile(r"<\s*/?\s*(?:li|br|p|div|ul|ol|tr|h[1-6])\b[^>]*>", re.I)
 _TAG = re.compile(r"<[^>]+>")
 _URL_EMAIL = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
 _BULLETS = re.compile(r"[•·▪●◦‣⁃∙]")
 # "inclusion.Who you are:You must" -> "inclusion. Who you are: You must".
 # Only lowercase-letter + punctuation + Capital + lowercase, so U.S., .NET and
-# Node.js are untouched.
-_RUN_ON = re.compile(r"(?<=[a-z])([.:;!?])(?=[A-Z][a-z])")
+# Node.js are untouched; "Next.Js" / "ASP.Net" style names are kept too.
+_RUN_ON = re.compile(r"(?<=[a-z])([.:;!?])(?=[A-Z][a-z])(?!Js\b|Net\b|Io\b)")
 _SPACES = re.compile(r"[ \t\r\f\v]+")
 _NEWLINES = re.compile(r"\s*\n\s*")
 
@@ -54,9 +56,10 @@ def clean(text: str) -> str:
         return ""
     s = unicodedata.normalize("NFKC", str(text))
     s = html.unescape(s)
+    s = _BLOCK_TAG.sub("\n", s)  # list items and paragraphs end a line (helps spaCy's parser)
     s = _TAG.sub(" ", s)
     s = _URL_EMAIL.sub(" ", s)
-    s = _BULLETS.sub(" ", s)
+    s = _BULLETS.sub("\n", s)  # a bullet starts a new line
     s = _RUN_ON.sub(r"\1 ", s)
     s = _SPACES.sub(" ", s)
     s = _NEWLINES.sub("\n", s)
@@ -97,6 +100,19 @@ def tokenize(text: str) -> list[str]:
     return out
 
 
+_SEGMENT = re.compile(r"\n+|(?<=[.!?;:])\s+")
+
+
+def segments(text: str) -> list[list[str]]:
+    """Token lists per line or sentence, so n-grams never cross a bullet or sentence."""
+    out = []
+    for part in _SEGMENT.split(text):
+        toks = tokenize(part)
+        if toks:
+            out.append(toks)
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Stopwords: stock English list + the job-posting domain list.
 # ---------------------------------------------------------------------------
@@ -126,7 +142,10 @@ def load_stopwords() -> frozenset[str]:
 
 
 def is_content(tok: str, stop: frozenset[str]) -> bool:
-    """A content word: not a stopword, at least 2 characters, has a letter."""
+    """A content word: not a stopword and at least 2 characters long.
+
+    Tokens always start with a letter or "." (TOKEN_PATTERN), so no letter check is needed.
+    """
     return len(tok) > 1 and tok.lower() not in stop
 
 
@@ -174,11 +193,11 @@ def match_skills(tokens: list[str], vocab: list[str]) -> FreqDist:
 # ---------------------------------------------------------------------------
 # Browser entry point: "Find Skills for Job Posting"
 # ---------------------------------------------------------------------------
-def _ngram_counts(tokens: list[str], stop: frozenset[str], n: int, top: int) -> list[dict]:
+def _ngram_counts(segs: list[list[str]], stop: frozenset[str], n: int, top: int) -> list[dict]:
     if n == 2:
-        finder = BigramCollocationFinder.from_words(tokens)
+        finder = BigramCollocationFinder.from_documents(segs)
     else:
-        finder = TrigramCollocationFinder.from_words(tokens)
+        finder = TrigramCollocationFinder.from_documents(segs)
     finder.apply_word_filter(lambda w: not is_content(w, stop))
     items = sorted(finder.ngram_fd.items(), key=lambda kv: (-kv[1], kv[0]))
     return [{"phrase": " ".join(g), "count": c} for g, c in items[:top]]
@@ -192,6 +211,7 @@ def analyze(text: str, skill_vocab: list[str], top: int = 15) -> dict:
     """
     cleaned = clean(text)
     tokens = tokenize(cleaned)
+    segs = segments(cleaned)
     stop = load_stopwords()
     skills = match_skills(tokens, skill_vocab)
     words = FreqDist(t for t in tokens if is_content(t, stop))
@@ -204,8 +224,8 @@ def analyze(text: str, skill_vocab: list[str], top: int = 15) -> dict:
             {"term": t, "count": c}
             for t, c in sorted(words.items(), key=lambda kv: (-kv[1], kv[0]))[:top]
         ],
-        "bigrams": _ngram_counts(tokens, stop, 2, top),
-        "trigrams": _ngram_counts(tokens, stop, 3, top),
+        "bigrams": _ngram_counts(segs, stop, 2, top),
+        "trigrams": _ngram_counts(segs, stop, 3, top),
         "word_count": len(tokens),
         "unique_words": len(set(tokens)),
         "nltk_version": nltk.__version__,

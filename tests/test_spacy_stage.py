@@ -10,7 +10,12 @@ def _doc(nlp, text):
 
 def test_ruler_runs_before_ner(nlp):
     names = nlp.pipe_names
-    assert names.index("entity_ruler") < names.index("ner")
+    assert names.index("skill_ruler") < names.index("ner") < names.index("title_ruler")
+
+
+def test_job_title_never_swallows_a_skill(nlp):
+    doc = _doc(nlp, "We are hiring a Senior Python Developer.")
+    assert "Python" in {e.text for e in doc.ents if e.label_ == "SKILL"}
 
 
 def test_skill_beats_org_for_tools(nlp):

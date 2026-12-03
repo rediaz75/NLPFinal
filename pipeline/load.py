@@ -9,7 +9,9 @@ Sources:
 
 from __future__ import annotations
 
+import http.client
 import logging
+import os
 import re
 import shutil
 import time
@@ -85,10 +87,13 @@ def cached_download(url: str, cache: Path, retries: int = 3) -> Path:
             log.info("downloading %s (attempt %d)", url, attempt)
             req = urllib.request.Request(url, headers={"User-Agent": "nlp-final-build"})
             with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as fh:
+                expected = int(resp.headers.get("Content-Length") or 0)
                 shutil.copyfileobj(resp, fh, length=1 << 20)
+            if expected and tmp.stat().st_size != expected:
+                raise OSError(f"truncated download: {tmp.stat().st_size} of {expected} bytes")
             tmp.replace(path)
             return path
-        except OSError as exc:
+        except (OSError, http.client.HTTPException) as exc:
             log.warning("download failed: %s", exc)
             time.sleep(2 * attempt)
     raise OSError(f"could not download {url}")
@@ -140,7 +145,7 @@ def title_display(title: str | None) -> str:
     for _ in range(2):
         s = _TITLE_PREFIX.sub("", s)
     s = _TITLE_SUFFIX.sub("", s).strip(" ,-")
-    return s.title() if s.isupper() else s
+    return s.title() if s.isupper() and len(s) > 5 else s
 
 
 def title_key(title: str | None) -> str:
@@ -177,6 +182,10 @@ def _source_paths(repo: str, shards: tuple, fallback: Path, cache: Path, offline
         try:
             return [cached_download(hf_parquet_url(repo, s), cache) for s in shards], False
         except OSError as exc:
+            # Netlify sets CONTEXT=production for production deploys: never ship the
+            # 1,000-row fallback there silently; fail loudly instead.
+            if os.environ.get("CONTEXT") == "production" and not os.environ.get("ALLOW_FALLBACK"):
+                raise SystemExit(f"download of {repo} failed in a production build: {exc}") from exc
             log.warning("falling back to %s: %s", fallback, exc)
     if not fallback.exists():
         raise SystemExit(f"no data: download failed and fallback {fallback} is missing")

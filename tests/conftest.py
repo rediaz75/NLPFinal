@@ -27,8 +27,9 @@ CHROMIUM = "/opt/pw-browsers/chromium"
 
 @pytest.fixture(scope="session")
 def vocab() -> list[str]:
-    lines = (ROOT / "pipeline" / "patterns" / "skills.txt").read_text(encoding="utf-8").splitlines()
-    return [ln.strip() for ln in lines if ln.strip()]
+    import build_data
+
+    return build_data.read_vocab()
 
 
 @pytest.fixture(scope="session")

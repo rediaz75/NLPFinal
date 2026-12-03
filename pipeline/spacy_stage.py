@@ -92,8 +92,13 @@ def load_nlp(vocab: list[str]):
     import spacy
 
     nlp = spacy.load(MODEL, exclude=["senter"])
-    ruler = nlp.add_pipe("entity_ruler", before="ner", config={"validate": True})
-    ruler.add_patterns(skill_patterns(nlp, vocab) + [job_title_pattern()])
+    # SKILL before ner, so "Python"/"AWS" become SKILL, not ORG.
+    ruler = nlp.add_pipe("entity_ruler", name="skill_ruler", before="ner", config={"validate": True})
+    ruler.add_patterns(skill_patterns(nlp, vocab))
+    # JOB_TITLE after ner and without overwriting, so "Senior Python Developer"
+    # never swallows the SKILL "Python".
+    titles = nlp.add_pipe("entity_ruler", name="title_ruler", after="ner", config={"validate": True})
+    titles.add_patterns([job_title_pattern()])
     return nlp
 
 
@@ -161,10 +166,11 @@ def context_skills(doc, stop: frozenset[str] = frozenset()) -> list[dict]:
                 req = requirement(tok.sent.text)
                 for item in _items(pobj):
                     phrase = _phrase(item, chunk_of)
-                    if phrase and len(phrase) > 1 and not mostly_stopwords(phrase.split(), stop):
+                    in_vocab = _skill_of(item) is not None  # vocabulary skills are never stop-filtered
+                    if phrase and len(phrase) > 1 and (in_vocab or not mostly_stopwords(phrase.split(), stop)):
                         found.append({
                             "skill": phrase,
-                            "in_vocab": _skill_of(item) is not None,
+                            "in_vocab": in_vocab,
                             "requirement": req,
                             "pattern": f"{tok.lower_} {prep.lower_} X",
                             "sentence": tok.sent.text.strip(),
@@ -174,7 +180,7 @@ def context_skills(doc, stop: frozenset[str] = frozenset()) -> list[dict]:
 
 def mostly_stopwords(words: list[str], stop: frozenset[str]) -> bool:
     """True if more than half of the words are stock or domain stopwords."""
-    return sum(w in stop for w in words) * 2 > len(words)
+    return sum(w.lower() in stop for w in words) * 2 > len(words)
 
 
 def clean_chunk(chunk, stop: frozenset[str]) -> str:

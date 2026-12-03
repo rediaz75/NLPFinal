@@ -63,6 +63,12 @@ def read_vocab() -> list[str]:
     vocab = [ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
     if not vocab:
         raise SystemExit(f"empty skill vocabulary: {SKILLS_TXT}")
+    keys = [nlp_core.skill_key(s) for s in vocab]
+    if len(set(keys)) != len(keys):
+        raise SystemExit("skills.txt has entries with the same skill_key (NLTK and spaCy would disagree)")
+    odd = [s for s in vocab if s != s.lower() and s not in nlp_core.CASE_SENSITIVE_SKILLS]
+    if odd:
+        raise SystemExit(f"skills.txt: only {sorted(nlp_core.CASE_SENSITIVE_SKILLS)} may be upper case: {odd[:5]}")
     return vocab
 
 
@@ -201,15 +207,16 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("no postings or reviews after sampling")
 
     with t("nltk_tokenize"):
-        docs = nltk_stage.tokenize_corpus(posts["description"])
+        seg_docs = nltk_stage.segment_corpus(posts["description"])
+        docs = nltk_stage.flatten(seg_docs)
     with t("nltk_words"):
         top_words = nltk_stage.top_words(docs, stop)
     with t("nltk_collocations"):
-        colloc = nltk_stage.collocations(docs, stop)
+        colloc = nltk_stage.collocations(seg_docs, stop)
     with t("nltk_skills"):
         sets = nltk_stage.skill_sets(docs, vocab)
         skills_nltk = nltk_stage.skills_nltk(sets)
-    del docs
+    del docs, seg_docs
     with t("vader_reviews"):
         scored = nltk_stage.score_reviews(reviews)
         company_names = display_names(posts["company_key"], posts["company_name"])

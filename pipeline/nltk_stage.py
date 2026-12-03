@@ -29,9 +29,18 @@ def r4(x: float) -> float:
     return round(float(x), 4)
 
 
+def segment_corpus(texts: Iterable[str]) -> list[list[list[str]]]:
+    """Clean + tokenize every description into line/sentence segments (nlp_core)."""
+    return [nlp_core.segments(nlp_core.clean(t)) for t in texts]
+
+
+def flatten(seg_docs: list[list[list[str]]]) -> list[list[str]]:
+    """One token list per posting (equal to nlp_core.tokenize of the cleaned text)."""
+    return [[t for seg in segs for t in seg] for segs in seg_docs]
+
+
 def tokenize_corpus(texts: Iterable[str]) -> list[list[str]]:
-    """Clean + tokenize every description with the shared nlp_core functions."""
-    return [nlp_core.tokenize(nlp_core.clean(t)) for t in texts]
+    return flatten(segment_corpus(texts))
 
 
 # ---------------------------------------------------------------------------
@@ -56,8 +65,10 @@ def top_words(docs: list[list[str]], stop: frozenset[str], n: int = 200) -> dict
 # ---------------------------------------------------------------------------
 # Collocations
 # ---------------------------------------------------------------------------
-def build_finders(docs: list[list[str]], stop: frozenset[str]):
-    """Bigram and trigram finders over documents, never spanning two postings.
+def build_finders(segs: Iterable[list[str]], stop: frozenset[str]):
+    """Bigram and trigram finders over segments (lines/sentences of postings).
+
+    N-grams never span two postings, two bullets or two sentences.
 
     Equivalent to ``from_documents(docs)`` + ``apply_word_filter(stopword)``, but
     only n-grams of content words are stored, which keeps memory small on the
@@ -65,7 +76,7 @@ def build_finders(docs: list[list[str]], stop: frozenset[str]):
     every token, exactly as from_documents does.
     """
     word_fd, bigram_fd, wildcard_fd, trigram_fd = FreqDist(), FreqDist(), FreqDist(), FreqDist()
-    for toks in docs:
+    for toks in segs:
         word_fd.update(toks)
         ok = [nlp_core.is_content(t, stop) for t in toks]
         for i in range(len(toks) - 1):
@@ -88,14 +99,14 @@ def _rows(finder, measures, ranked: list[tuple]) -> list[dict]:
     ]
 
 
-def collocations(docs: list[list[str]], stop: frozenset[str], n: int = 100, min_freq: int | None = None) -> dict:
-    """Top bigrams/trigrams by log-likelihood ratio (default), PMI as a second view."""
-    min_freq = min_freq or max(3, len(docs) // 1000)
-    bf, tf = build_finders(docs, stop)
+def collocations(seg_docs: list[list[list[str]]], stop: frozenset[str], n: int = 100, min_freq: int | None = None) -> dict:
+    """Top bigrams by log-likelihood ratio (default) and trigrams by frequency; PMI as a second view."""
+    min_freq = min_freq or max(3, len(seg_docs) // 1000)
+    bf, tf = build_finders((seg for segs in seg_docs for seg in segs), stop)
     bf.apply_freq_filter(min_freq)
     tf.apply_freq_filter(min_freq)
     out = {
-        "library": "nltk", "n_postings": len(docs), "min_freq": min_freq,
+        "library": "nltk", "n_postings": len(seg_docs), "min_freq": min_freq,
         "ranking": {"bigrams": "llr", "trigrams": "freq"},
         "ranking_note": "Trigram LLR is dominated by any strong pair inside the trigram "
                         "(every 'X customer service' scores ~the same), so trigrams are ranked by frequency.",

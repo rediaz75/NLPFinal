@@ -20,6 +20,18 @@ def docs():
     return nltk_stage.tokenize_corpus(DOCS)
 
 
+@pytest.fixture(scope="module")
+def seg_docs():
+    return nltk_stage.segment_corpus(DOCS)
+
+
+def test_flattened_segments_equal_tokenize():
+    import nlp_core as nc
+
+    for d in DOCS + ["<li>C++</li><li>.NET</li>\u2022 Node.js. U.S. market; R&D: AT&T"]:
+        assert [t for seg in nc.segments(nc.clean(d)) for t in seg] == nc.tokenize(nc.clean(d))
+
+
 def test_top_words_doc_freq(docs):
     out = nltk_stage.top_words(docs, nlp_core.load_stopwords())
     rows = {r["term"]: r for r in out["all"]}
@@ -29,12 +41,13 @@ def test_top_words_doc_freq(docs):
     assert "experience" not in rows  # domain stopword
 
 
-def test_finders_match_from_documents_with_word_filter(docs):
+def test_finders_match_from_documents_with_word_filter(seg_docs):
     """The memory-saving finders give the same scores as from_documents + word filter."""
     stop = nlp_core.load_stopwords()
-    bf, tf = nltk_stage.build_finders(docs, stop)
-    ref_b = BigramCollocationFinder.from_documents(docs)
-    ref_t = TrigramCollocationFinder.from_documents(docs)
+    segs = [seg for segs in seg_docs for seg in segs]
+    bf, tf = nltk_stage.build_finders(segs, stop)
+    ref_b = BigramCollocationFinder.from_documents(segs)
+    ref_t = TrigramCollocationFinder.from_documents(segs)
     for ref in (ref_b, ref_t):
         ref.apply_word_filter(lambda w: not nlp_core.is_content(w, stop))
     assert dict(bf.score_ngrams(BigramAssocMeasures.likelihood_ratio)) == pytest.approx(
@@ -43,15 +56,16 @@ def test_finders_match_from_documents_with_word_filter(docs):
         dict(ref_t.score_ngrams(TrigramAssocMeasures.pmi)))
 
 
-def test_collocations_never_cross_postings():
-    docs = nltk_stage.tokenize_corpus(["alpha beta", "gamma delta"] * 3)
-    out = nltk_stage.collocations(docs, nlp_core.load_stopwords(), min_freq=1)
+def test_collocations_never_cross_postings_bullets_or_sentences():
+    seg_docs = nltk_stage.segment_corpus(["alpha beta", "gamma delta", "\u2022 kilo lima\u2022 mike november. oscar papa"] * 3)
+    out = nltk_stage.collocations(seg_docs, nlp_core.load_stopwords(), min_freq=1)
     phrases = {b["phrase"] for b in out["bigrams"]}
-    assert "beta gamma" not in phrases and "alpha beta" in phrases
+    assert "alpha beta" in phrases and "kilo lima" in phrases
+    assert not phrases & {"beta gamma", "lima mike", "november oscar"}
 
 
-def test_collocations_shape(docs):
-    out = nltk_stage.collocations(docs, nlp_core.load_stopwords(), min_freq=2)
+def test_collocations_shape(seg_docs):
+    out = nltk_stage.collocations(seg_docs, nlp_core.load_stopwords(), min_freq=2)
     top = out["bigrams"][0]
     assert set(top) == {"phrase", "freq", "llr", "pmi"}
     assert {b["phrase"] for b in out["bigrams"]} >= {"machine learning", "project management", "customer service"}
