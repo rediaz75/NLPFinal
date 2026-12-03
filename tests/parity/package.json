@@ -1,0 +1,9 @@
+{
+  "name": "nlpfinal-parity",
+  "private": true,
+  "description": "Runs pipeline/nlp_core.py in Pyodide under Node for the build <-> browser parity test.",
+  "type": "module",
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}
