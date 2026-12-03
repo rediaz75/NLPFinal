@@ -67,18 +67,24 @@ Details on models, personalities and skills are in [docs/agent-brains.md](docs/a
 .claude/skills/       25 skills (<name>/SKILL.md), preloaded by agents via `skills:`
 knowledge/<agent>/    reference notes from official docs, with source links
 docs/                 research (01–04), expert-roster.md, agent-brains.md
-pipeline/             (to build) build_data.py, nlp_core.py, nltk_stage.py, spacy_stage.py, schemas/, patterns/
-site/                 (to build) index.html, resources.html, app.js, worker.mjs, data/*.json, py/
-tests/                (to build) pytest + Playwright
-netlify.toml, requirements.txt   (to build)
+pipeline/             load.py, build_data.py, nlp_core.py, nltk_stage.py, spacy_stage.py, evaluate.py, make_skill_vocab.py, schemas/, patterns/
+site/                 index.html, resources.html, app.js, styles.css, worker.mjs, workerApi.mjs, data/*.json (snapshot), py/
+tests/                pytest unit/schema/small-build/parity + Playwright e2e (tests/e2e), fixtures/
+data/                 small offline fallback samples
+netlify.toml, requirements.txt, requirements-dev.txt
+docs/task-board.md    decisions made during the build
+docs/report.md        final project report
 ```
 
-## Commands (once the code exists)
+## Commands
 
 ```bash
 pip install -r requirements.txt
 python -m nltk.downloader -d nltk_data punkt_tab stopwords vader_lexicon
 NLTK_DATA=$PWD/nltk_data python pipeline/build_data.py --sample 2000 --out site/data   # small local sample
 python -m http.server -d site 8000
-pytest -q -m "not slow"
+NLTK_DATA=$PWD/nltk_data pytest -q -m "not slow"                                   # fast suite
+NLTK_DATA=$PWD/nltk_data NODE_USE_ENV_PROXY=1 pytest -q -m slow --tracing off      # Playwright e2e + Pyodide parity
 ```
+
+The full build (same as production) is `python pipeline/build_data.py --out site/data`. Deploy previews use `--sample 2000 --spacy-sample 400 --reviews 5000`.

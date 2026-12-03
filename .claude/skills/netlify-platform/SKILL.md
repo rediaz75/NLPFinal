@@ -17,7 +17,7 @@ Read first: every file in `../../../knowledge/netlify-engineer/`.
 [[headers]]
   for = "/data/*"
   [headers.values]
-    Cache-Control = "public, max-age=3600"
+    Cache-Control = "public, max-age=300"   # JSON changes every deploy; same for /py/*
 ```
 - `requirements.txt` at repo root is installed automatically.
 - Functions are TS/JS only; we use **none**. No Python at request time.

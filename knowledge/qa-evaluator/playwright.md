@@ -22,4 +22,5 @@ def test_has_title(page: Page):
 1. Home loads. Each chart canvas has `role="img"` and a non-empty `aria-label`.
 2. Company table filters by typing.
 3. "Find Skills for Job Posting": fill "We need a data analyst with SQL, Python and Power BI experience and strong communication skills." → click Find skills → expect skill chips `sql`, `python`, `power bi` within 60 s (the first Pyodide load is slow; set a generous timeout).
-4. Run with `--trace off` by default. Use traces only when debugging a failure.
+4. Run with `--tracing off` by default (the pytest-playwright flag; plain `--trace` in pytest opens the debugger). Use `--tracing on` only to debug a failure.
+5. The Pyodide parity test under Node needs `NODE_USE_ENV_PROXY=1` behind an HTTP proxy, because Node's `fetch` ignores the proxy otherwise.

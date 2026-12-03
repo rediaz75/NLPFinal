@@ -19,6 +19,9 @@ This folder holds the research behind our NLP final project. It is written as co
 | 4 | [04-netlify-deployment.md](04-netlify-deployment.md) | What Netlify can and cannot run (build-time Python, Functions languages, Pyodide), plus the recommended architecture |
 | 5 | [expert-roster.md](expert-roster.md) | The 10 expert agents (orchestrator, meta, NLTK, spaCy, …), their job descriptions and a shared-skills matrix |
 | 6 | [agent-brains.md](agent-brains.md) | Each agent's name, model, personality, preloaded skills and knowledge folder |
+| 7 | [build-prompt.md](build-prompt.md) | The prompt the orchestrator ran to build the app |
+| 8 | [task-board.md](task-board.md) | Phases and every decision the orchestrator made during the build |
+| 9 | [report.md](report.md) | **Final project report**: data, methods, results, evaluation, limitations |
 
 The agents themselves are in [`../.claude/agents/`](../.claude/agents/), their skills are in [`../.claude/skills/`](../.claude/skills/), and their reference notes are in [`../knowledge/`](../knowledge/). For how the team works, see [`../CLAUDE.md`](../CLAUDE.md).
 

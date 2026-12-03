@@ -14,6 +14,12 @@ So start the team with `claude --agent orchestrator`. The orchestrator's `tools`
 
 > "The `Agent(agent_type)` allowlist syntax applies only to an agent running as the main thread ... In a subagent definition ... any type list inside the parentheses is ignored."
 
+## Lesson from the first build run (2026-12-03)
+- The orchestrator was started as a **subagent** from another session, not with `claude --agent orchestrator`. In that run it had **no `Agent` tool**, so it could not delegate.
+- Headless specialists (`claude -p --agent <name>`) could read files but stopped at permission prompts that nobody could answer. So the orchestrator wrote every specialist's part itself, and specialists only labeled gold data and did read-only peer reviews (`docs/task-board.md`, decision 1).
+- **To get real delegation:** run the team lead as the main session (`claude --agent orchestrator`), so it has the `Agent` tool and the specialists inherit an interactive permission context. Check at the start of a run that the `Agent` tool is available. If it is not, say so in the first message instead of discovering it later.
+- Never bypass permissions to make headless specialists write.
+
 ## Nesting
 > "By default, a subagent can spawn subagents of its own, up to three layers below the main conversation."
 Specialists in this project do not get the `Agent` tool. They report back to you, and you route.

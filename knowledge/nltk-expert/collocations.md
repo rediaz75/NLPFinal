@@ -18,6 +18,9 @@ Source: NLTK HOWTO "Sample usage for collocations", https://www.nltk.org/howto/c
 - `finder.score_ngrams(measure)` returns all scored n-grams. `finder.nbest(measure, n)` returns the top n. `finder.above_score(measure, min)` returns those above a threshold.
 - `finder.ngram_fd` holds the raw n-gram frequencies.
 - Project note: `BigramCollocationFinder.from_documents(list_of_token_lists)` keeps bigrams from crossing posting boundaries.
+- As built: each "document" is a **segment**: a posting split at bullets and sentence ends (`nlp_core.segments`). So n-grams never cross postings, bullets or sentences, in the build and in the browser.
+- As built: **trigrams are ranked by frequency**, not LLR. NLTK's trigram likelihood ratio is dominated by any strong pair inside the trigram. LLR and PMI are still reported. Bigrams stay ranked by LLR.
+- Measured result (eval.json): PMI vs. LLR Spearman on the top-100 bigrams is −0.07, so the two rankings disagree. Precision@20 for LLR is 0.40 (agent-judged).
 
 ## Filtering candidates (essential)
 > "While these words are highly collocated, the expressions are also very infrequent. Therefore it is useful to apply filters, such as ignoring all bigrams which occur less than three times in the corpus."

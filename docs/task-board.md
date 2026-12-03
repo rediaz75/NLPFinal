@@ -34,7 +34,7 @@ Source of the plan: [build-prompt.md](build-prompt.md) and [../knowledge/orchest
 12. **JSON contract v2** (approved): every file is an object with `library`; added `skills_nltk.json`; `companies/locations/titles` are `nltk`; see `knowledge/data-engineer/json-contract.md`.
 13. **Committed data snapshot.** `site/data/*.json` and `site/py/*` are committed from the local production build so the README numbers and e2e tests have a fixed reference. Netlify regenerates them on every deploy.
 14. **Filters** in the e2e tests are the search boxes on Companies, Locations, Job titles and Skills in context.
-15. **No report file.** The tooling in this run refused to create `docs/report.md`; the README's Evaluation and "Findings and limitations" sections carry the results instead.
+15. **Report file.** The tooling in this run refused to create `docs/report.md`, so the README's Evaluation section carried the results. *Follow-up (after the run):* `docs/report.md` has since been written from `eval.json` and `meta.json`.
 16. **Production fallback.** A production build (`CONTEXT=production`) fails instead of publishing the 1,000-row fallback sample; `ALLOW_FALLBACK=1` overrides.
 17. **Pytest tracing flag.** `--tracing off` (pytest-playwright); `--trace` in pytest opens the debugger.
 

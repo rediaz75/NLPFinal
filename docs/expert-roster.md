@@ -89,7 +89,7 @@ Skills held by three or more agents are where integration bugs tend to happen. E
 |--------------|-------------------------|----------|
 | S11 JSON data contract | ORCH approves; DATA maintains | `pipeline/schemas/*.json` (JSON Schema) |
 | S8 Build/browser parity | NLTK | `pipeline/nlp_core.py` (pure Python, NLTK only, importable in Pyodide) + `domain_stopwords.txt` |
-| S4 NLTK data | NETL for build; PYOD for browser | build: `nltk_data/` from the build command; browser: `site/nltk_data/` (only `punkt_tab`, `stopwords`, `vader_lexicon`) |
+| S4 NLTK data | NETL for build; PYOD for browser | build: `nltk_data/` from the build command; browser: `site/py/nltk_data.zip` (only `corpora/stopwords/english`; the browser needs no punkt or VADER) |
 | S17 Platform constraints | ORCH | "Locked Decisions" section above + [04-netlify-deployment.md](04-netlify-deployment.md) |
 | S16 Netlify config | NETL | `netlify.toml`, `requirements.txt` |
 | S21 NLP evaluation | QA | `site/data/eval.json` + report section |

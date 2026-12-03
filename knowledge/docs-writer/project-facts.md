@@ -14,6 +14,6 @@ Sources: [../../docs/expert-roster.md](../../docs/expert-roster.md), [../../docs
 | Datasets | Primary: LinkedIn job postings (HF `datastax/linkedin_job_listings`, 123.8k rows, CC BY-SA 4.0). Secondary: Glassdoor reviews (HF `sohaibmalik/glassdoor_reviews`, 838.6k rows) for sentiment. Seeded samples (`random_state=42`) |
 | Evaluation | VADER compound vs. `overall_rating` (reviews); NER precision and `ORG` vs. `company_name` agreement (postings); skill-extraction precision on hand-labeled postings; PMI vs. LLR Spearman |
 
-Do not write a number into the report unless it appears in `site/data/meta.json` or `site/data/eval.json`. Mark it TBD until then.
+The report is `docs/report.md`. Do not write a number into the report unless it appears in `site/data/meta.json` or `site/data/eval.json`. Mark it TBD until then.
 
 Docs `01`–`03` match the locked decisions: postings are primary and reviews are for sentiment.

@@ -115,6 +115,8 @@ The app's **Resources** page (`site/resources.html`) lists every link the projec
 
 ## Evaluation
 
+The full write-up (methods, results, discussion) is in [docs/report.md](docs/report.md).
+
 All numbers come from `site/data/eval.json` (seed 42; 10,000 postings for NLTK, 2,000 for spaCy, 20,000 reviews).
 
 > **Gold labels are agent-labeled.** The skill and NER gold sets in `tests/fixtures/` were labeled by the project's QA agent, which could not see any extractor output. They have **not** been checked by a human and need a human spot-check before the numbers are quoted as final. The collocation precision@20 judgments are agent-judged too.

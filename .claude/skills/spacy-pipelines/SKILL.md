@@ -15,7 +15,7 @@ for doc in nlp.pipe(texts, batch_size=256): # never nlp() in a loop
 ```
 - Disable what a pass does not need: `with nlp.select_pipes(disable=["ner"]):` for chunks only.
 - Truncate each description to 5,000 chars. Start with a 2,000-posting sub-sample; raise only if build timings allow (see build-performance).
-- EntityRuler `before="ner"` with `SKILL` patterns from `pipeline/patterns/skills.jsonl` (LOWER, or ORTH for `R`/`Go`/`C`), so "Python"/"AWS" become SKILL, not ORG.
+- EntityRuler `before="ner"` with `SKILL` **token patterns** built from `pipeline/patterns/skills.txt` (`LOWER` per token, `ORTH` for `R`/`C`; phrase patterns trigger warning W012 and are slow), so "Python"/"AWS" become SKILL, not ORG. `JOB_TITLE` rules go in a second EntityRuler **after** `ner`. No company ORG patterns (keeps the ORG-vs-company metric honest).
 - Clean noun chunks: drop leading DET/PRON and filler adjectives ("strong", "excellent", "proven"), lemmatize, lowercase.
 - Skills in context: {experience, proficiency, knowledge, familiarity, expertise} → `prep` (with/in/of) → `pobj` + `conjuncts`; tag required vs. preferred by sentence cues.
 - Filter `ORG` entities against the skill vocabulary; never output `PERSON`.

@@ -26,6 +26,8 @@ top = bf.score_ngrams(B.likelihood_ratio)[:100]     # default ranking; PMI as se
 ```
 ## Rules
 - Document frequency (share of postings that mention a word or skill) is the headline metric; raw counts are secondary.
+- N-grams never cross postings, bullets or sentences: run the finders over `nlp_core.segments(...)`.
+- Rank bigrams by LLR; rank **trigrams by frequency** (NLTK's trigram LLR is dominated by a strong inner pair). Still report LLR and PMI.
 - Always `apply_freq_filter` before PMI. Report `freq`, `llr`, `pmi` per phrase (see json-data-contract).
 - Domain stopwords for postings (docs/01-nltk.md §1.2): "experience", "work", "team", "job", "role", "opportunity", "company", "including", "ability", "strong", "years", "required", "preferred", "position", "candidate", "equal", "employer", "benefits", "status". Boilerplate trigrams ("equal opportunity employer") get filtered.
 

@@ -30,6 +30,7 @@ Sources:
 
 ## Sampling rules
 - Columns to read: `firm, overall_rating, headline, pros, cons`.
-- Keep reviews whose normalized `firm` matches a company in the postings sample first. Then top up with a random sample to 20,000 reviews (`random_state=42`) for the overall sentiment and evaluation numbers.
+- Keep reviews whose normalized `firm` matches a company in the postings sample first, **capped at 200 per company** so one large firm (IBM has about 60k reviews) cannot fill the sample. Then top up with a random sample to 20,000 reviews (`random_state=42`) for the overall sentiment and evaluation numbers.
+- Join key (as built): lowercase, remove punctuation, drop legal suffixes, remove all spaces, so "McDonald-s" = "McDonald's" and "J-P-Morgan" = "J.P. Morgan".
 - Drop rows where `pros` and `cons` are both empty. Drop exact duplicates.
 - Show per-company sentiment only when a company has at least 30 matched reviews.
